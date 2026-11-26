@@ -14,3 +14,4 @@
 - 2026-11-26 (Phase 6): Authored `SKILL.md` (121 lines), six one-level-deep references (341–463 words each, zero cross-links), and final `plan.md.tmpl` / `pr-body.md.tmpl`; `skills-ref validate` and `make check` pass on Python 3.12 and 3.9.
 - 2026-11-26 (Phase 6): Smoke-tested every `SKILL.md` command from `verdict-demo` via `.claude/skills/flagsmith-experiment/scripts/verdict.py` (`ALL_SKILL_COMMANDS_OK`).
 - 2026-11-26 (Phase 7): Built offline eval harness (`evals/run_eval.py`, `evals/report.py`, `evals/tasks/{verdict.json,baseline.json,baseline-setup.txt}`) with isolation metadata and fake `claude` tests (42/42 passing on Python 3.12 and 3.9); live Claude Code eval runs deferred.
+- 2026-11-26 (Phase 8): Added 9 error drills (`error=`/`hint=`), redaction and `CLAUDE.md` audit tests (`48/48` on Python 3.12 and 3.9), gitleaks CI job, and stopped persisting `environment_key` in `state.json` after gitleaks flagged `verdict-demo` `run-0`.

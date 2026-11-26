@@ -134,7 +134,7 @@ def run_archive(root: Path, flag: str, branch: str = "main") -> dict[str, Any]:
         raise CleanupError("refs_remain", f"Flag '{flag}' still referenced on origin/{branch} at {loc}")
 
     ids = st.get("ids") or {}
-    env_key, feat_id = str(ids["environment_key"]), int(ids["feature"])
+    env_key, feat_id = cli.resolve_env_key(root, ids), int(ids["feature"])
     env_obj = cli.run(["environment", "get", env_key], cwd=root)
     env_name = str(env_obj.get("name") or st.get("environment") or "Development")
     guard.check_change_requests(env_obj)

@@ -43,6 +43,8 @@ def _map_error(stderr: str, stdout: str, rc: int) -> FlagsmithError:
         return FlagsmithError("throttled", f"Refresh throttled; retry in {secs}s")
     if "before the experiment starts" in low:
         return FlagsmithError("not_started", "Experiment has not started yet; run launch first")
+    if "already completed" in low or "already been completed" in low or "cannot complete" in low:
+        return FlagsmithError("already_completed", "Experiment is already completed; check status or run refs/pr-body")
     if "404" in low or "not found" in low:
         return FlagsmithError("not_found", f"Flagsmith resource not found: {combined[:120]}")
     return FlagsmithError("cli_error", f"flagsmith exited {rc}: {combined[:140]}")
@@ -67,7 +69,7 @@ def run(
     cwd: Optional[Path] = None,
     timeout: int = DEFAULT_TIMEOUT,
 ) -> Any:
-    """Invoke the flagsmith CLI safely without shell=True."""
+    """Invoke the flagsmith CLI safely using list arguments only."""
     cmd = _build_cmd(args, jq, expect_json)
     stdin_text = json.dumps(stdin) if isinstance(stdin, (dict, list)) else (stdin if isinstance(stdin, str) else "")
     try:
@@ -97,3 +99,14 @@ def run(
         return json.loads(raw)
     except json.JSONDecodeError:
         return redact_text(raw)
+
+
+def resolve_env_key(root: Path, ids: dict[str, Any]) -> str:
+    """Resolve the active Flagsmith environment key without storing it in state.json."""
+    if ids.get("environment_key"):
+        return str(ids["environment_key"])
+    cfg = run(["config"], cwd=root)
+    key = str((cfg.get("environment") or {}).get("value") or "")
+    if not key:
+        raise FlagsmithError("no_environment", "Run flagsmith init or set FLAGSMITH_ENVIRONMENT")
+    return key

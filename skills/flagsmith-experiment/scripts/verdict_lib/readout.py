@@ -217,7 +217,7 @@ def run_readout(
     st = state.require_state(root, flag, ("running", "decided"))
     plan_data = plan.load_plan(root, flag)
     ids = st.get("ids") or {}
-    env_key = str(ids["environment_key"])
+    env_key = cli.resolve_env_key(root, ids)
     exp_id = int(ids["experiment"])
 
     rdir = state.flag_dir(root, flag) / "readouts"

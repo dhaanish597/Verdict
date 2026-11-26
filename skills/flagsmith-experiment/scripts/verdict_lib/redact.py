@@ -11,7 +11,7 @@ AUTH_HEADER_RE = re.compile(r"\b(Token|Bearer)\s+[A-Za-z0-9_.-]{6,}", re.IGNOREC
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ENV_PATH_KEY_RE = re.compile(r"(api/v1/environments/)([A-Za-z0-9_-]{16,})(/)")
 LONG_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_/-])[A-Za-z0-9_-]{30,}(?![A-Za-z0-9_/-])")
-SENSITIVE_FIELDS = frozenset({"api_key", "token", "secret", "password", "authorization"})
+SENSITIVE_FIELDS = frozenset({"api_key", "environment_key", "token", "secret", "password", "authorization"})
 
 
 def _env_secret_values() -> list[str]:

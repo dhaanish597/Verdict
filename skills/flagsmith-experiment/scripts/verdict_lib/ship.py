@@ -81,7 +81,7 @@ def run_ship(root: Path, flag: str) -> dict[str, Any]:
     plan_data = plan.load_plan(root, flag)
     ro = _load_latest_readout(root, flag, st)
     ids = st.get("ids") or {}
-    env_key, exp_id = str(ids["environment_key"]), int(ids["experiment"])
+    env_key, exp_id = cli.resolve_env_key(root, ids), int(ids["experiment"])
     env_obj = cli.run(["environment", "get", env_key], cwd=root)
     env_name = str(env_obj.get("name") or st.get("environment") or "Development")
     guard.check_change_requests(env_obj)
@@ -119,7 +119,7 @@ def run_abort(root: Path, flag: str, to: str, reason: str, quote: str = "") -> d
         raise state.StateError("invalid_abort_target", "abort --to must be 'control' or 'disable'")
     st = state.require_state(root, flag, ("running", "decided"))
     ids = st.get("ids") or {}
-    env_key, exp_id = str(ids["environment_key"]), int(ids["experiment"])
+    env_key, exp_id = cli.resolve_env_key(root, ids), int(ids["experiment"])
     abort_sha = approvals.hash_json({"abort": flag, "experiment": exp_id, "to": to})
     if quote:
         approvals.record_soft(root, flag, "abort", abort_sha, quote, extra={"reason": reason})

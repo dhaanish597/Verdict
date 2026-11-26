@@ -36,3 +36,9 @@ Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
 - Decision: `evals/run_eval.py` isolates runs by toggling `.claude/skills/flagsmith-experiment`, setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, and passing `--setting-sources project` (configurable via `--isolation-flag`), recording both confirmed and unconfirmed CLI flags in `run-meta.json`.
 - Rejected alternatives, and why: Overriding `HOME` risks breaking macOS Keychain / Claude Code auth; hardcoding unverified flags without recording them would hide drift. Because `claude` is outside the sandbox PATH, `--setting-sources project` is flagged as unconfirmed until verified with `claude --help` on the host shell.
 - Evidence: `evals/run_eval.py`, `tests/test_phase7_evals.py`, `verdict-local/reference/claude-headless-flags.txt`.
+
+## D20: Omit environment_key from persisted state.json
+- Phase and date: Phase 8, 2026-11-26
+- Decision: `provision` no longer writes `environment_key` into `.verdict/<flag>/state.json`; downstream commands (`launch`, `readout`, `ship`, `abort`, `archive`) resolve it dynamically via `flagsmith config --json` (`cli.resolve_env_key`), and `redact.py` includes `environment_key` in `SENSITIVE_FIELDS`.
+- Rejected alternatives, and why: Storing the 22-char client-side environment key in `state.json` triggered gitleaks (`generic-api-key`) on `verdict-demo` branch `run-0` commit `1eb8478`. Keeping `state.json` free of keys ensures cleanup PRs pass gitleaks cleanly.
+- Evidence: `gitleaks detect` on `verdict-demo`, `skills/flagsmith-experiment/scripts/verdict_lib/{cli,provision,redact}.py`, `tests/test_phase8_hardening.py`.

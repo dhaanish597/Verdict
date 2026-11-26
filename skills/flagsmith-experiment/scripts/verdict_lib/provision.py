@@ -15,6 +15,12 @@ def _resolve_env(root: Path, flag: str, plan_data: dict[str, Any]) -> tuple[str,
         raise cli.FlagsmithError("no_environment", "Run flagsmith init or set FLAGSMITH_ENVIRONMENT")
     env_obj = cli.run(["environment", "get", env_key], cwd=root)
     env_name = str(env_obj.get("name") or plan_data.get("environment") or "Development")
+    plan_env = str(plan_data.get("environment") or "")
+    if plan_env and plan_env.lower() != env_name.lower():
+        raise cli.FlagsmithError(
+            "env_mismatch",
+            f"Plan targets environment '{plan_env}' but CLI is bound to '{env_name}'; run flagsmith environment list and flagsmith init",
+        )
     guard.check_change_requests(env_obj)
     is_prod = guard.is_production(env_name, root)
     req_level = guard.required_gate_level("provision", is_prod)
@@ -151,7 +157,6 @@ def run_provision(root: Path, flag: str) -> dict[str, Any]:
         root, flag, env_key, feat_id, var_ids, metric_entries, plan_data
     )
     ids = {
-        "environment_key": env_key,
         "environment_name": env_name,
         "feature": feat_id,
         "variants": var_ids,
