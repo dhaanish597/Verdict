@@ -1,0 +1,27 @@
+{
+  "apiUrl": {
+    "source": "env",
+    "value": "http://localhost:8800"
+  },
+  "configPath": {
+    "source": "default",
+    "value": "/Users/dhaanish/Documents/Verdict/spike/flagsmith.json"
+  },
+  "environment": {
+    "name": "Development",
+    "source": "config",
+    "value": "ENV_KEY_DEV_REDACTED"
+  },
+  "organisation": {
+    "source": "default",
+    "value": null
+  },
+  "project": {
+    "source": "config",
+    "value": 1
+  },
+  "sdkApiUrl": {
+    "source": "default",
+    "value": "http://localhost:8800"
+  }
+}

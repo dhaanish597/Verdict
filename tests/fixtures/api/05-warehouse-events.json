@@ -1,0 +1,10 @@
+{
+  "events": [
+    "$flag_exposure",
+    "srm_probe_prestart_ev",
+    "srm_probe_late_ev",
+    "srm_probe_zero_ev",
+    "smoke_started"
+  ],
+  "is_truncated": false
+}

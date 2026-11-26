@@ -1,0 +1,19 @@
+{
+  "code_references": 0,
+  "description": "",
+  "enabled": true,
+  "feature": "spike_cta",
+  "identity_overrides": 0,
+  "lifecycle_stage": "new",
+  "segment_overrides": 1,
+  "type": "multivariate",
+  "value": "x",
+  "variants": [
+    {
+      "id": 6,
+      "key": "trial",
+      "value": "trial",
+      "weight": 0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-26T10:18:57.114464Z",
+  "ended_at": "2026-11-26T10:18:57.347064Z",
+  "feature": {
+    "id": 8,
+    "initial_value": "control",
+    "multivariate_options": [
+      {
+        "boolean_value": null,
+        "default_percentage_allocation": 0.0,
+        "id": 7,
+        "integer_value": null,
+        "key": "trial",
+        "string_value": "trial",
+        "type": "unicode",
+        "uuid": "547dd7ea-f800-4eeb-ba1b-788d1b7eebf2"
+      }
+    ],
+    "name": "spike_abort",
+    "type": "MULTIVARIATE"
+  },
+  "hypothesis": "Test abort",
+  "id": 7,
+  "metrics": [
+    {
+      "aggregation": "occurrence",
+      "created_at": "2026-11-26T10:18:57.114822Z",
+      "direction": "up",
+      "expected_direction": "increase",
+      "id": 7,
+      "metric": 6,
+      "metric_name": "Spike Started"
+    }
+  ],
+  "name": "Spike Abort",
+  "rollout_decision": "control",
+  "rollout_variant": null,
+  "started_at": "2026-11-26T10:18:57.248436Z",
+  "status": "completed",
+  "updated_at": "2026-11-26T10:18:57.369452Z"
+}

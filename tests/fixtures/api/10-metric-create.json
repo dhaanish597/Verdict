@@ -1,0 +1,14 @@
+{
+  "aggregation": "occurrence",
+  "created_at": "2026-11-26T10:12:19.100074Z",
+  "definition": {
+    "event": "spike_started",
+    "version": 1
+  },
+  "description": "",
+  "direction": "up",
+  "experiments": [],
+  "id": 6,
+  "name": "Spike Started",
+  "updated_at": "2026-11-26T10:12:19.100080Z"
+}

@@ -1,0 +1,20 @@
+{
+  "conversions": {
+    "control": 24,
+    "trial": 61
+  },
+  "counts": {
+    "control": 141,
+    "other": 0,
+    "trial": 159
+  },
+  "sample_id": "spike-sim-1",
+  "signatures": {
+    "EventProcessorConfig": "(events_api_url: str = 'https://events.api.flagsmith.com/', max_buffer_items: int = 1000, flush_interval_seconds: float = 10.0) -> None",
+    "Flagsmith.__init__": "(self, environment_key: Optional[str] = None, api_url: Optional[str] = None, realtime_api_url: Optional[str] = None, analytics_url: Optional[str] = None, custom_headers: Optional[Dict[str, Any]] = None, request_timeout_seconds: Optional[int] = 10, enable_local_evaluation: bool = False, environment_refresh_interval_seconds: Union[int, float] = 60, retries: Optional[urllib3.util.retry.Retry] = None, enable_analytics: bool = False, enable_events: bool = False, event_processor_config: Optional[flagsmith.analytics.EventProcessorConfig] = None, default_flag_handler: Optional[Callable[[str], flagsmith.models.DefaultFlag]] = None, proxies: Optional[Dict[str, str]] = None, offline_mode: bool = False, offline_handler: Optional[flagsmith.offline_handlers.OfflineHandler] = None, enable_realtime_updates: bool = False, application_metadata: Optional[flagsmith.types.ApplicationMetadata] = None)",
+    "close": "(timeout_seconds: float = 5) -> None",
+    "flush_events": "() -> None",
+    "get_experiment_flag": "(feature_name: str, identifier: str, traits: Optional[Mapping[str, Union[NoneType, int, float, bool, str, flagsmith.types.TraitConfig]]] = None) -> Union[flagsmith.models.DefaultFlag, flagsmith.models.Flag]",
+    "track_event": "(event: str, identifier: Optional[str] = None, value: Union[str, int, float, bool, NoneType] = None, traits: Optional[Mapping[str, Union[NoneType, int, float, bool, str, flagsmith.types.TraitConfig]]] = None, metadata: Optional[Dict[str, Any]] = None) -> None"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "apiUrl": "http://localhost:8800",
+  "credentialSource": "$FLAGSMITH_API_KEY_localhost_8800",
+  "kind": "master",
+  "organisations": [
+    {
+      "api_limit_grace_period_used": false,
+      "api_limit_restriction_enabled": false,
+      "block_access_to_admin": false,
+      "created_date": "2026-11-26T09:07:39.323210Z",
+      "force_2fa": false,
+      "id": 1,
+      "name": "Verdict",
+      "num_seats": 1,
+      "overage_billing_eligible": false,
+      "persist_trait_data": true,
+      "restrict_project_create_to_admin": false,
+      "role": "ADMIN",
+      "stop_serving_flags": false,
+      "subscription": {
+        "billing_status": null,
+        "cancellation_date": null,
+        "current_billing_period": null,
+        "customer_id": null,
+        "deleted_at": null,
+        "has_active_billing_periods": false,
+        "id": 1,
+        "max_api_calls": 50000,
+        "max_seats": 1,
+        "notes": null,
+        "payment_method": null,
+        "plan": "free",
+        "subscription_date": null,
+        "subscription_id": null,
+        "uuid": "e5030932-726f-4ee1-aa64-9e6458942264"
+      },
+      "uuid": "18018d03-91ca-48b4-aeaa-de19e3c6b04f",
+      "webhook_notification_email": null
+    }
+  ]
+}

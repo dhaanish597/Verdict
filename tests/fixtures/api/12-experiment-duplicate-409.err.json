@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stderr": "{\"detail\":\"An active experiment already exists for this feature.\"}\nError: POST http://localhost:8800/api/v1/environments/ENV_KEY_DEV_REDACTED/experiments/ returned 409 Conflict\nThink this shouldn't happen? Tell us: https://github.com/Flagsmith/flagsmith-cli/issues/new",
+  "stdout": ""
+}

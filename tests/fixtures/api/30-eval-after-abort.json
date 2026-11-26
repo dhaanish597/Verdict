@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "name": "spike_abort",
+  "reason": "STATIC",
+  "value": "control",
+  "variant": "control"
+}

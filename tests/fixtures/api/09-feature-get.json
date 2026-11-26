@@ -1,0 +1,15 @@
+{
+  "default_value": "control",
+  "enabled": true,
+  "id": 7,
+  "name": "spike_cta",
+  "type": "multivariate",
+  "variants": [
+    {
+      "id": 6,
+      "key": "trial",
+      "value": "trial",
+      "weight": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "ci_commit_sha": "5369ece3ff3aefbd021d2496f82a7ce0e9cd04d6",
+  "experimentation_enabled": true,
+  "has_email_provider": false,
+  "image_tag": "2.295.2",
+  "is_enterprise": false,
+  "is_saas": false,
+  "package_versions": {
+    ".": "2.295.2"
+  },
+  "self_hosted_data": {
+    "has_logins": false,
+    "has_users": true
+  }
+}

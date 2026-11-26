@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "name": "spike_pause",
+  "reason": "TARGETING_MATCH; segment=experiment-8-rollout",
+  "value": "control",
+  "variant": "control"
+}

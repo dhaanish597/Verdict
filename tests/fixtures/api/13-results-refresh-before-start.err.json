@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stderr": "{\"detail\":\"Cannot refresh results before the experiment starts.\"}\nError: POST http://localhost:8800/api/v1/environments/ENV_KEY_DEV_REDACTED/experiments/6/results/refresh/ returned 400 Bad Request\nThink this shouldn't happen? Tell us: https://github.com/Flagsmith/flagsmith-cli/issues/new",
+  "stdout": ""
+}

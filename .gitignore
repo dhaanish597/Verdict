@@ -1,0 +1,12 @@
+.env*
+!.env.example
+flagsmith.env
+spike/
+.venv/
+__pycache__/
+.DS_Store
+
+# Local only: private notes and agent handoff files
+docs/Toggle*
+docs/Verdict*
+handoff/

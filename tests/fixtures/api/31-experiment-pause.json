@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-26T10:18:58.951822Z",
+  "ended_at": null,
+  "feature": {
+    "id": 9,
+    "initial_value": "control",
+    "multivariate_options": [
+      {
+        "boolean_value": null,
+        "default_percentage_allocation": 0.0,
+        "id": 8,
+        "integer_value": null,
+        "key": "trial",
+        "string_value": "trial",
+        "type": "unicode",
+        "uuid": "37f1fd4d-1c13-4355-be14-9271b094169e"
+      }
+    ],
+    "name": "spike_pause",
+    "type": "MULTIVARIATE"
+  },
+  "hypothesis": "Test pause",
+  "id": 8,
+  "metrics": [
+    {
+      "aggregation": "occurrence",
+      "created_at": "2026-11-26T10:18:58.952116Z",
+      "direction": "up",
+      "expected_direction": "increase",
+      "id": 8,
+      "metric": 6,
+      "metric_name": "Spike Started"
+    }
+  ],
+  "name": "Spike Pause",
+  "rollout_decision": null,
+  "rollout_variant": null,
+  "started_at": "2026-11-26T10:18:59.073581Z",
+  "status": "paused",
+  "updated_at": "2026-11-26T10:18:59.189112Z"
+}

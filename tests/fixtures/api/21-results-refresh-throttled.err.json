@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stderr": "{\"detail\":\"A refresh was requested recently. Try again later. Expected available in 250 seconds.\"}\nError: POST http://localhost:8800/api/v1/environments/ENV_KEY_DEV_REDACTED/experiments/6/results/refresh/ returned 429 Too Many Requests\nThink this shouldn't happen? Tell us: https://github.com/Flagsmith/flagsmith-cli/issues/new",
+  "stdout": ""
+}

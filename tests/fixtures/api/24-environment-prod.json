@@ -1,0 +1,21 @@
+{
+  "allow_client_traits": true,
+  "api_key": "KEY_REDACTED",
+  "banner_colour": null,
+  "banner_text": null,
+  "description": null,
+  "hide_disabled_flags": null,
+  "hide_sensitive_data": false,
+  "id": 2,
+  "is_creating": false,
+  "metadata": [],
+  "minimum_change_request_approvals": null,
+  "name": "Production",
+  "project": 1,
+  "total_segment_overrides": 0,
+  "use_identity_composite_key_for_hashing": true,
+  "use_identity_overrides_in_local_eval": true,
+  "use_mv_v2_evaluation": true,
+  "use_v2_feature_versioning": false,
+  "uuid": "9beeba74-2f26-4b7d-a3b1-59bb0f1b5246"
+}

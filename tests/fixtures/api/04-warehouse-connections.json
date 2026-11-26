@@ -1,0 +1,16 @@
+[
+  {
+    "config": {
+      "source": "flagsmith_database"
+    },
+    "created_at": "2026-11-26T09:07:39.357293Z",
+    "id": 1,
+    "last_event_received_at": "2026-11-26T09:33:59.063000+00:00",
+    "name": "Flagsmith database - Development",
+    "status": "connected",
+    "status_detail": null,
+    "total_events_received": 3637,
+    "unique_events_count": 5,
+    "warehouse_type": "postgres"
+  }
+]

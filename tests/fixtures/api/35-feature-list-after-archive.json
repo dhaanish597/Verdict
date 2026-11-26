@@ -1,0 +1,39 @@
+[
+  {
+    "default_value": null,
+    "enabled": true,
+    "id": 2,
+    "name": "show_annual_toggle",
+    "type": "standard"
+  },
+  {
+    "default_value": "control",
+    "enabled": true,
+    "id": 8,
+    "name": "spike_abort",
+    "type": "multivariate",
+    "variants": [
+      {
+        "id": 7,
+        "key": "trial",
+        "value": "trial",
+        "weight": 0
+      }
+    ]
+  },
+  {
+    "default_value": "control",
+    "enabled": true,
+    "id": 9,
+    "name": "spike_pause",
+    "type": "multivariate",
+    "variants": [
+      {
+        "id": 8,
+        "key": "trial",
+        "value": "trial",
+        "weight": 0
+      }
+    ]
+  }
+]

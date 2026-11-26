@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "name": "spike_cta",
+  "reason": "TARGETING_MATCH; segment=experiment-6-rollout",
+  "value": "control",
+  "variant": "control"
+}

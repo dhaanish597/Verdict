@@ -1,0 +1,37 @@
+[
+  {
+    "enabled": true,
+    "name": "spike_cta",
+    "reason": "SPLIT; weight=100.0",
+    "value": "trial",
+    "variant": "trial"
+  },
+  {
+    "enabled": true,
+    "name": "spike_cta",
+    "reason": "SPLIT; weight=100.0",
+    "value": "trial",
+    "variant": "trial"
+  },
+  {
+    "enabled": true,
+    "name": "spike_cta",
+    "reason": "SPLIT; weight=100.0",
+    "value": "trial",
+    "variant": "trial"
+  },
+  {
+    "enabled": true,
+    "name": "spike_cta",
+    "reason": "SPLIT; weight=100.0",
+    "value": "trial",
+    "variant": "trial"
+  },
+  {
+    "enabled": true,
+    "name": "spike_cta",
+    "reason": "SPLIT; weight=100.0",
+    "value": "trial",
+    "variant": "trial"
+  }
+]
