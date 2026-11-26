@@ -17,6 +17,7 @@ from verdict_lib import (
     plan,
     preflight,
     provision,
+    readout,
     snapshot,
     state,
 )
@@ -92,6 +93,8 @@ def _dispatch(args: argparse.Namespace, root: Path) -> int:
     if cmd == "launch":
         r = launch.run_launch(root, args.flag)
         return out.emit("launch=ok", experiment=r["experiment"], status=r["status"])
+    if cmd == "readout":
+        return out.emit_lines(readout.run_readout(root, args.flag, no_refresh=args.no_refresh))
     if cmd == "restore":
         cmds = snapshot.restore_plan(root, args.flag)
         if not cmds:
@@ -105,11 +108,14 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("preflight")
     for name in (
-        "status", "plan", "provision", "launch", "readout",
+        "status", "plan", "provision", "launch",
         "ship", "abort", "refs", "pr-body", "archive", "restore",
     ):
         p = sub.add_parser(name)
         p.add_argument("--flag", required=True)
+    p_ro = sub.add_parser("readout")
+    p_ro.add_argument("--flag", required=True)
+    p_ro.add_argument("--no-refresh", action="store_true")
     p_lint = sub.add_parser("lint")
     p_lint.add_argument("--flag", required=True)
     p_lint.add_argument("--path", action="append", default=[])

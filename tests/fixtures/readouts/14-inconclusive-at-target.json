@@ -1,0 +1,59 @@
+{
+  "exposures": {
+    "exposures": {
+      "as_of": "2026-11-26T10:30:00Z",
+      "is_final": false,
+      "last_error_at": null,
+      "payload": {
+        "excluded_identities": 0,
+        "timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-26T10:00:00+00:00",
+              "new_identities": {
+                "control": 650,
+                "trial": 640
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "results": {
+    "results": {
+      "as_of": "2026-11-26T10:30:00Z",
+      "is_final": false,
+      "last_error_at": null,
+      "payload": {
+        "metrics": [
+          {
+            "inference": {
+              "trial": {
+                "chance_to_win": 0.58,
+                "ci_high": 0.14,
+                "ci_low": -0.09,
+                "lift": 0.02
+              }
+            },
+            "metric_id": 6,
+            "variants": {
+              "control": {
+                "n": 650,
+                "sum": 130.0,
+                "sum_squares": 130.0
+              },
+              "trial": {
+                "n": 640,
+                "sum": 175.0,
+                "sum_squares": 175.0
+              }
+            }
+          }
+        ],
+        "srm_p_value": 0.42
+      }
+    }
+  }
+}

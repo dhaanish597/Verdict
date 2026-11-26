@@ -24,3 +24,9 @@ Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
 - Decision: Added `approve waiver --flag <f> --reason "..."` (soft in dev, hard in production) recorded in `approvals.jsonl` and surfaced as `lint=waived` in `status` and `readout`.
 - Rejected alternatives, and why: Adding fake app code for A/A and SRM drill flags would pollute `verdict-demo` and break the clean single-experiment pricing page.
 - Evidence: `skills/flagsmith-experiment/scripts/verdict_lib/launch.py`, `tests/test_phase3_provision_lint_launch.py`.
+
+## D18: Verified simulation sizes for Phase 4 real readouts
+- Phase and date: Phase 4, 2026-11-26
+- Decision: Lock 1,300 identities per scenario (target `min_identities_per_arm: 600`): `pricing_cta_r1` (rates 0.20 vs 0.26, seed 42 -> `SHIP` at 99.9%, `srm_p=0.5791`), `pricing_cta_aa` (`--aa`, seed 101 -> `INCONCLUSIVE` at 28.5%, CI `[-26.3%, +14.5%]`), and `pricing_cta_srm` (`--drop-exposures trial_14d=0.3`, seed 202 -> `STOP_SRM`, `srm_p=0.0000`).
+- Rejected alternatives, and why: Changing conversion rates to force a verdict is prohibited by project rules. 1,300 identities cleared every gate cleanly on the first run.
+- Evidence: `verdict-demo/.verdict/{pricing_cta_r1,pricing_cta_aa,pricing_cta_srm}/readouts/*.json`, `handoff/REPORT.md`.
