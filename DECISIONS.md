@@ -1,0 +1,20 @@
+# Architectural Decisions (Verdict)
+
+Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
+
+- **D1 (Track):** Track 04, Flagsmith Agent Skills — matches the catalog-merge prize and the listed full-lifecycle experiment idea.
+- **D2 (Names):** Product **Verdict**, repo `Verdict`, skill folder `flagsmith-experiment` — memorable brand for video/README, plain catalog-ready skill name.
+- **D3 (Scope):** One skill for the full experiment lifecycle (plan, provision, instrument, launch, readout, ship, cleanup PR, archive, plus abort/restore) — finishes the entire job.
+- **D4 (Split of work):** Agent does judgment work (plan, code edits, PR text) and direct `--json --jq` reads; deterministic scripts do every Flagsmith write, gate, and check.
+- **D5 (Script language):** Python 3.9+ standard library, single entry point `scripts/verdict.py` with subcommands — safe JSON, hashing, and offline tests without external runtime deps.
+- **D6 (Rolling out the winner):** `POST .../experiments/<id>/complete/` with `rollout_decision` (Flagsmith 2.295.0+), with fallback to `flagsmith flag update <flag> --weight <key>=100` for older servers.
+- **D7 (Approvals):** Soft hash-bound chat approval for non-production; hard TTY terminal approval (human types environment name) for production. Abort to control is always soft.
+- **D8 (Where Flagsmith runs):** Self-hosted Flagsmith in Docker (`flagsmith_database` warehouse) for building and demo; Flagsmith Cloud as a compatibility target. One project on free self-hosted plan.
+- **D9 (Example app):** Vite + React 18 + TypeScript + Tailwind + Vitest pricing page (`@flagsmith/flagsmith` 12.4.0+) — minimal moving parts, client-side `useExperiment`.
+- **D10 (Traffic):** Seeded Python simulator on real `flagsmith` SDK (6.3.0+), labelled `SIMULATED` everywhere (`traffic.json`, CLI output, README, video).
+- **D11 (Agents):** Claude Code primary; Codex CLI and Gemini CLI for portability checks.
+- **D12 (Token evidence):** Measured from Claude Code headless JSON output against Flagsmith's official setup prompt; zero modelled numbers.
+- **D13 (Statistics):** Never compute custom Bayesian stats; read Flagsmith's results and apply gates built on Flagsmith's constants plus pre-registered sample and CI-clear-of-zero rules.
+- **D14 (License):** MIT — matches `Flagsmith/flagsmith-cli`.
+- **D15 (Dates):** Feature freeze Sat 28 Nov 22:00 IST; submit Sun 29 Nov 16:00 IST (4-hour buffer before 20:00 cutoff).
+- **D16 (Two repos):** Separate skill repo (`Verdict`) and example app repo (`verdict-demo`) so `refs` and `archive` grep checks against the app repo are never polluted by docs, plans, or test fixtures.

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "flag": "checkout_cta",
+  "environment": "Development",
+  "hypothesis": "Offering a 14-day trial on the CTA raises checkout starts by at least 15%.",
+  "variations": [
+    {
+      "key": "control",
+      "value": "control",
+      "description": "Current copy: Start free"
+    },
+    {
+      "key": "trial",
+      "value": "trial",
+      "description": "Start 14-day free trial"
+    }
+  ],
+  "split": {
+    "control": 50,
+    "trial": 50
+  },
+  "rollout_percentage": 100,
+  "goal_metric": {
+    "name": "Checkout started",
+    "event": "checkout_started",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+  },
+  "guardrails": [],
+  "min_identities_per_arm": 600,
+  "code_locations": {
+    "exposure": "src/components/PlanCard.tsx",
+    "conversion": "src/components/CheckoutForm.tsx"
+  },
+  "identity_source": "visitor id persisted in localStorage (src/lib/visitor.ts)"
+}

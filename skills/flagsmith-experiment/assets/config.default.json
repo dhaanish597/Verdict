@@ -1,0 +1,5 @@
+{
+  "protected_environments": ["Production", "Prod", "Live"],
+  "production_name_pattern": "(?i)(^|[^a-z])(prod|production|live)([^a-z]|$)",
+  "probe_identity_prefix": "verdict-probe-"
+}
