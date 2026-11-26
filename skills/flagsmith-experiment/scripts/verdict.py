@@ -1,3 +1,136 @@
-"""Verdict CLI entry point."""
+#!/usr/bin/env python3
+"""Verdict CLI entry point: single gated interface for Flagsmith experiments."""
 
 from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from typing import Optional
+
+from verdict_lib import approvals, cli, guard, out, plan, preflight, snapshot, state
+
+
+def _cmd_preflight(root: Path) -> int:
+    info = preflight.run_preflight(root)
+    return out.emit(
+        "preflight=ok",
+        cli=info["cli"],
+        server=info["server"],
+        env=info["env"],
+        **{"class": info["class"]},
+        warehouse=info["warehouse"],
+    )
+
+
+def _cmd_status(root: Path, flag: str) -> int:
+    st = state.load_state(root, flag)
+    cur = str(st.get("state", "new"))
+    exp_id = (st.get("ids") or {}).get("experiment")
+    waived = "waived" if st.get("lint_waived") else None
+    return out.emit(
+        f"status={cur}",
+        experiment=exp_id,
+        lint=waived,
+        next=state.next_command(cur),
+    )
+
+
+def _cmd_plan(root: Path, flag: str) -> int:
+    sha, _ = plan.run_plan(root, flag)
+    return out.emit("plan=ok", sha=sha[:12], next="approve plan")
+
+
+def _cmd_approve(args: argparse.Namespace, root: Path) -> int:
+    flag = args.flag
+    gate = args.gate
+    st = state.load_state(root, flag)
+    env_name = str(st.get("environment") or "Development")
+    is_prod = guard.is_production(env_name, root)
+    req_level = "hard" if args.hard else guard.required_gate_level(gate, is_prod)
+
+    if gate == "plan":
+        sha = approvals.hash_json(plan.load_plan(root, flag))
+    elif gate == "diff":
+        sha = approvals.hash_worktree(root)
+    elif gate == "waiver":
+        sha = approvals.hash_json({"waiver": args.reason or ""})
+    else:
+        return out.emit("approve=error", exit_code=out.EXIT_USAGE, error="unknown_gate", gate=gate)
+
+    if req_level == "hard":
+        approvals.record_hard(root, flag, gate, sha, env_name)
+    else:
+        approvals.record_soft(root, flag, gate, sha, args.quote or args.reason or "")
+
+    if gate == "plan" and st.get("state") == "new":
+        state.transition(root, flag, "planned")
+    elif gate == "waiver":
+        st = state.load_state(root, flag)
+        st["lint_waived"] = True
+        state.save_state(root, flag, st)
+    return out.emit("approve=ok", gate=gate, level=req_level, sha=sha[:12])
+
+
+def _cmd_restore(root: Path, flag: str) -> int:
+    cmds = snapshot.restore_plan(root, flag)
+    if not cmds:
+        return out.emit("restore=refused", exit_code=out.EXIT_REFUSED, hint="No snapshots found")
+    return out.emit_lines(cmds)
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="verdict")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("preflight")
+    for name in (
+        "status", "plan", "provision", "lint", "launch", "readout",
+        "ship", "abort", "refs", "pr-body", "archive", "restore",
+    ):
+        p = sub.add_parser(name)
+        p.add_argument("--flag", required=True)
+    p_app = sub.add_parser("approve")
+    p_app.add_argument("gate", choices=["plan", "diff", "ship", "waiver"])
+    p_app.add_argument("--flag", required=True)
+    p_app.add_argument("--quote", default="")
+    p_app.add_argument("--reason", default="")
+    p_app.add_argument("--hard", action="store_true")
+    return parser
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    args = _build_parser().parse_args(argv)
+    root = Path.cwd()
+    try:
+        if args.command == "preflight":
+            return _cmd_preflight(root)
+        if args.command == "status":
+            return _cmd_status(root, args.flag)
+        if args.command == "plan":
+            return _cmd_plan(root, args.flag)
+        if args.command == "approve":
+            return _cmd_approve(args, root)
+        if args.command == "restore":
+            return _cmd_restore(root, args.flag)
+        return out.emit(
+            f"{args.command}=error",
+            exit_code=out.EXIT_USAGE,
+            error="not_implemented",
+        )
+    except (
+        cli.FlagsmithError,
+        state.StateError,
+        approvals.ApprovalError,
+        guard.GuardError,
+        plan.PlanError,
+    ) as exc:
+        status = "refused" if exc.exit_code == out.EXIT_REFUSED else "error"
+        return out.emit(
+            f"{args.command}={status}",
+            exit_code=exc.exit_code,
+            error=exc.code,
+            hint=exc.hint,
+        )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

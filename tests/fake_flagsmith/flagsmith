@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Fake flagsmith CLI stub for offline Verdict tests."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def matches(argv: list[str], pattern: list[str]) -> bool:
+    if len(argv) < len(pattern):
+        return False
+    for actual, expected in zip(argv, pattern):
+        if expected == "*":
+            continue
+        if expected.startswith("re:"):
+            import re
+
+            if not re.search(expected[3:], actual):
+                return False
+        elif actual != expected:
+            return False
+    return True
+
+
+def main() -> int:
+    argv = sys.argv[1:]
+    stdin_data = "" if sys.stdin.isatty() else sys.stdin.read()
+
+    log_path = os.environ.get("FAKE_FLAGSMITH_LOG")
+    if log_path:
+        with open(log_path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"argv": argv, "stdin": stdin_data}) + "\n")
+
+    rules_path = os.environ.get("FAKE_FLAGSMITH_RULES")
+    if not rules_path or not Path(rules_path).is_file():
+        print("FAKE_FLAGSMITH_RULES not configured", file=sys.stderr)
+        return 1
+
+    rules = json.loads(Path(rules_path).read_text(encoding="utf-8"))
+    for rule in rules:
+        if matches(argv, rule.get("match", [])):
+            if "fixture" in rule:
+                text = Path(rule["fixture"]).read_text(encoding="utf-8")
+                sys.stdout.write(text)
+            elif "stdout" in rule:
+                sys.stdout.write(rule["stdout"])
+            if rule.get("stderr"):
+                sys.stderr.write(rule["stderr"])
+            return int(rule.get("exit_code", 0))
+
+    print(f"No fake_flagsmith rule matched: {argv}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
