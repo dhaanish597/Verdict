@@ -18,3 +18,9 @@ Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
 - **D14 (License):** MIT — matches `Flagsmith/flagsmith-cli`.
 - **D15 (Dates):** Feature freeze Sat 28 Nov 22:00 IST; submit Sun 29 Nov 16:00 IST (4-hour buffer before 20:00 cutoff).
 - **D16 (Two repos):** Separate skill repo (`Verdict`) and example app repo (`verdict-demo`) so `refs` and `archive` grep checks against the app repo are never polluted by docs, plans, or test fixtures.
+
+## D17: Lint waiver for simulator-only drills
+- Phase and date: Phase 3, 2026-11-26
+- Decision: Added `approve waiver --flag <f> --reason "..."` (soft in dev, hard in production) recorded in `approvals.jsonl` and surfaced as `lint=waived` in `status` and `readout`.
+- Rejected alternatives, and why: Adding fake app code for A/A and SRM drill flags would pollute `verdict-demo` and break the clean single-experiment pricing page.
+- Evidence: `skills/flagsmith-experiment/scripts/verdict_lib/launch.py`, `tests/test_phase3_provision_lint_launch.py`.

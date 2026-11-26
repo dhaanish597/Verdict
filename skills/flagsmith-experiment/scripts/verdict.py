@@ -7,7 +7,19 @@ import argparse
 from pathlib import Path
 from typing import Optional
 
-from verdict_lib import approvals, cli, guard, out, plan, preflight, snapshot, state
+from verdict_lib import (
+    approvals,
+    cli,
+    guard,
+    launch,
+    lint,
+    out,
+    plan,
+    preflight,
+    provision,
+    snapshot,
+    state,
+)
 
 
 def _cmd_preflight(root: Path) -> int:
@@ -27,27 +39,14 @@ def _cmd_status(root: Path, flag: str) -> int:
     cur = str(st.get("state", "new"))
     exp_id = (st.get("ids") or {}).get("experiment")
     waived = "waived" if st.get("lint_waived") else None
-    return out.emit(
-        f"status={cur}",
-        experiment=exp_id,
-        lint=waived,
-        next=state.next_command(cur),
-    )
-
-
-def _cmd_plan(root: Path, flag: str) -> int:
-    sha, _ = plan.run_plan(root, flag)
-    return out.emit("plan=ok", sha=sha[:12], next="approve plan")
+    return out.emit(f"status={cur}", experiment=exp_id, lint=waived, next=state.next_command(cur))
 
 
 def _cmd_approve(args: argparse.Namespace, root: Path) -> int:
-    flag = args.flag
-    gate = args.gate
+    flag, gate = args.flag, args.gate
     st = state.load_state(root, flag)
     env_name = str(st.get("environment") or "Development")
-    is_prod = guard.is_production(env_name, root)
-    req_level = "hard" if args.hard else guard.required_gate_level(gate, is_prod)
-
+    req_level = "hard" if args.hard else guard.required_gate_level(gate, guard.is_production(env_name, root))
     if gate == "plan":
         sha = approvals.hash_json(plan.load_plan(root, flag))
     elif gate == "diff":
@@ -64,6 +63,8 @@ def _cmd_approve(args: argparse.Namespace, root: Path) -> int:
 
     if gate == "plan" and st.get("state") == "new":
         state.transition(root, flag, "planned")
+    elif gate == "diff" and st.get("state") == "provisioned" and st.get("lint_passed"):
+        state.transition(root, flag, "instrumented")
     elif gate == "waiver":
         st = state.load_state(root, flag)
         st["lint_waived"] = True
@@ -71,11 +72,32 @@ def _cmd_approve(args: argparse.Namespace, root: Path) -> int:
     return out.emit("approve=ok", gate=gate, level=req_level, sha=sha[:12])
 
 
-def _cmd_restore(root: Path, flag: str) -> int:
-    cmds = snapshot.restore_plan(root, flag)
-    if not cmds:
-        return out.emit("restore=refused", exit_code=out.EXIT_REFUSED, hint="No snapshots found")
-    return out.emit_lines(cmds)
+def _dispatch(args: argparse.Namespace, root: Path) -> int:
+    cmd = args.command
+    if cmd == "preflight":
+        return _cmd_preflight(root)
+    if cmd == "status":
+        return _cmd_status(root, args.flag)
+    if cmd == "plan":
+        sha, _ = plan.run_plan(root, args.flag)
+        return out.emit("plan=ok", sha=sha[:12], next="approve plan")
+    if cmd == "approve":
+        return _cmd_approve(args, root)
+    if cmd == "provision":
+        r = provision.run_provision(root, args.flag)
+        return out.emit("provision=ok", feature=r["feature"], metric=r["metric"], experiment=r["experiment"], status=r["status"])
+    if cmd == "lint":
+        r = lint.run_lint(root, args.flag, paths=args.path or None)
+        return out.emit("lint=ok", checks=r["checks"], warnings=r["warnings"])
+    if cmd == "launch":
+        r = launch.run_launch(root, args.flag)
+        return out.emit("launch=ok", experiment=r["experiment"], status=r["status"])
+    if cmd == "restore":
+        cmds = snapshot.restore_plan(root, args.flag)
+        if not cmds:
+            return out.emit("restore=refused", exit_code=out.EXIT_REFUSED, hint="No snapshots found")
+        return out.emit_lines(cmds)
+    return out.emit(f"{cmd}=error", exit_code=out.EXIT_USAGE, error="not_implemented")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -83,11 +105,14 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("preflight")
     for name in (
-        "status", "plan", "provision", "lint", "launch", "readout",
+        "status", "plan", "provision", "launch", "readout",
         "ship", "abort", "refs", "pr-body", "archive", "restore",
     ):
         p = sub.add_parser(name)
         p.add_argument("--flag", required=True)
+    p_lint = sub.add_parser("lint")
+    p_lint.add_argument("--flag", required=True)
+    p_lint.add_argument("--path", action="append", default=[])
     p_app = sub.add_parser("approve")
     p_app.add_argument("gate", choices=["plan", "diff", "ship", "waiver"])
     p_app.add_argument("--flag", required=True)
@@ -99,37 +124,18 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[list[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
-    root = Path.cwd()
     try:
-        if args.command == "preflight":
-            return _cmd_preflight(root)
-        if args.command == "status":
-            return _cmd_status(root, args.flag)
-        if args.command == "plan":
-            return _cmd_plan(root, args.flag)
-        if args.command == "approve":
-            return _cmd_approve(args, root)
-        if args.command == "restore":
-            return _cmd_restore(root, args.flag)
-        return out.emit(
-            f"{args.command}=error",
-            exit_code=out.EXIT_USAGE,
-            error="not_implemented",
-        )
+        return _dispatch(args, Path.cwd())
     except (
         cli.FlagsmithError,
         state.StateError,
         approvals.ApprovalError,
         guard.GuardError,
         plan.PlanError,
+        lint.LintError,
     ) as exc:
         status = "refused" if exc.exit_code == out.EXIT_REFUSED else "error"
-        return out.emit(
-            f"{args.command}={status}",
-            exit_code=exc.exit_code,
-            error=exc.code,
-            hint=exc.hint,
-        )
+        return out.emit(f"{args.command}={status}", exit_code=exc.exit_code, error=exc.code, hint=exc.hint)
 
 
 if __name__ == "__main__":
