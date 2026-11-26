@@ -51,6 +51,7 @@ Prerequisites: Python 3.9+, `git`, and the [Flagsmith CLI v2+](https://github.co
 
 ```bash
 mkdir -p /path/to/your-app/.claude/skills
+rm -rf /path/to/your-app/.claude/skills/flagsmith-experiment
 cp -R skills/flagsmith-experiment /path/to/your-app/.claude/skills/flagsmith-experiment
 ```
 
@@ -73,7 +74,7 @@ python3 .claude/skills/flagsmith-experiment/scripts/verdict.py preflight
 Expected output (6 lines or fewer):
 
 ```text
-preflight=ok cli=2.0.0 server=2.295.2 env=Development class=dev warehouse=connected change_requests=off git=ok gh=ok
+preflight=ok cli=2.0.0 server=2.295.2 env=Development class=dev warehouse=connected
 ```
 
 ## Try it
