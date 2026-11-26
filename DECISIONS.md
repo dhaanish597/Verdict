@@ -30,3 +30,9 @@ Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
 - Decision: Lock 1,300 identities per scenario (target `min_identities_per_arm: 600`): `pricing_cta_r1` (rates 0.20 vs 0.26, seed 42 -> `SHIP` at 99.9%, `srm_p=0.5791`), `pricing_cta_aa` (`--aa`, seed 101 -> `INCONCLUSIVE` at 28.5%, CI `[-26.3%, +14.5%]`), and `pricing_cta_srm` (`--drop-exposures trial_14d=0.3`, seed 202 -> `STOP_SRM`, `srm_p=0.0000`).
 - Rejected alternatives, and why: Changing conversion rates to force a verdict is prohibited by project rules. 1,300 identities cleared every gate cleanly on the first run.
 - Evidence: `verdict-demo/.verdict/{pricing_cta_r1,pricing_cta_aa,pricing_cta_srm}/readouts/*.json`, `handoff/REPORT.md`.
+
+## D19: Eval harness isolation flags and offline verification
+- Phase and date: Phase 7, 2026-11-26
+- Decision: `evals/run_eval.py` isolates runs by toggling `.claude/skills/flagsmith-experiment`, setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, and passing `--setting-sources project` (configurable via `--isolation-flag`), recording both confirmed and unconfirmed CLI flags in `run-meta.json`.
+- Rejected alternatives, and why: Overriding `HOME` risks breaking macOS Keychain / Claude Code auth; hardcoding unverified flags without recording them would hide drift. Because `claude` is outside the sandbox PATH, `--setting-sources project` is flagged as unconfirmed until verified with `claude --help` on the host shell.
+- Evidence: `evals/run_eval.py`, `tests/test_phase7_evals.py`, `verdict-local/reference/claude-headless-flags.txt`.

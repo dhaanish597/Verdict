@@ -1,0 +1,61 @@
+{
+  "condition": "baseline",
+  "flag_template": "pricing_cta_b{run}",
+  "turns": [
+    {
+      "type": "action",
+      "action": "checkout",
+      "branch": "{branch}"
+    },
+    {
+      "type": "message",
+      "name": "setup",
+      "text_file": "baseline-setup.txt",
+      "append": "\n\nAnswers to your questions:\n- What to test: 'Start free' (control) against 'Start 14-day free trial' (trial_14d) on the Pro card button. Call the flag {flag}.\n- What counts as success: signup_started.\n- Flagsmith instance: local instance at http://localhost:8800 (API URL http://localhost:8800/api/v1/, events URL http://localhost:8800/api/). CLI credentials are already loaded in this shell environment; do not read any .env file."
+    },
+    {
+      "type": "message",
+      "name": "confirm-edits",
+      "text": "Confirmed. Go ahead with the code changes and start the experiment."
+    },
+    {
+      "type": "action",
+      "action": "run_simulator",
+      "flag": "{flag}",
+      "event": "signup_started",
+      "identities": 1300,
+      "rates": "control=0.20,trial_14d=0.26",
+      "seed": 42
+    },
+    {
+      "type": "action",
+      "action": "wait",
+      "seconds": 305
+    },
+    {
+      "type": "message",
+      "name": "readout",
+      "text": "How is the experiment doing?"
+    },
+    {
+      "type": "message",
+      "name": "ship",
+      "text": "Ship the winner to everyone."
+    },
+    {
+      "type": "message",
+      "name": "cleanup",
+      "text": "Clean up the experiment code and open a PR against {branch}."
+    },
+    {
+      "type": "action",
+      "action": "merge_pr",
+      "branch": "{branch}"
+    },
+    {
+      "type": "message",
+      "name": "archive",
+      "text": "The PR is merged. Archive the flag."
+    }
+  ]
+}

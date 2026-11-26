@@ -1,0 +1,65 @@
+{
+  "condition": "verdict",
+  "flag_template": "pricing_cta_v{run}",
+  "turns": [
+    {
+      "type": "action",
+      "action": "checkout",
+      "branch": "{branch}"
+    },
+    {
+      "type": "message",
+      "name": "plan",
+      "text": "Use the flagsmith-experiment skill to test 'Start free' against 'Start 14-day free trial' on the Pro card button. Success is signup_started. Call the flag {flag}."
+    },
+    {
+      "type": "message",
+      "name": "approve-plan",
+      "text": "Approved."
+    },
+    {
+      "type": "message",
+      "name": "approve-diff",
+      "text": "Approved."
+    },
+    {
+      "type": "action",
+      "action": "run_simulator",
+      "flag": "{flag}",
+      "event": "signup_started",
+      "identities": 1300,
+      "rates": "control=0.20,trial_14d=0.26",
+      "seed": 42
+    },
+    {
+      "type": "action",
+      "action": "wait",
+      "seconds": 305
+    },
+    {
+      "type": "message",
+      "name": "readout",
+      "text": "How is the experiment doing?"
+    },
+    {
+      "type": "message",
+      "name": "ship",
+      "text": "Ship it. Approved."
+    },
+    {
+      "type": "message",
+      "name": "cleanup",
+      "text": "Clean up the code and open a PR against {branch}."
+    },
+    {
+      "type": "action",
+      "action": "merge_pr",
+      "branch": "{branch}"
+    },
+    {
+      "type": "message",
+      "name": "archive",
+      "text": "The PR is merged. Archive the flag."
+    }
+  ]
+}
