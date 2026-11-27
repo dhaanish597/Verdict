@@ -12,9 +12,10 @@ Verdict
 Track 4: Flagsmith Agent Skills (enter Track 04 only; one project, one track).
 
 ### 3. Demo video *
-- Local rendered video (1080p, 1:48, H.264, captions included): `docs/media/verdict-demo.mp4`
-- Action needed: Upload `docs/media/verdict-demo.mp4` (or a live-recorded update with dashboard clips) to YouTube (unlisted) or Loom and paste the URL:
-  `TODO(Paste YouTube unlisted or Loom URL after uploading docs/media/verdict-demo.mp4)`
+- **Status:** NOT YET RECORDED. Screen recording of the live app/dashboard and real human narration must be captured on the host Mac following `docs/demo-script.md` (which contains the exact 2:40 shot list, word-for-word narration script, `"Simulated traffic"` overlay cues, and FFmpeg assembly commands).
+- Note: `docs/media/verdict-demo.mp4` is a slide-style storyboard preview only and does **not** satisfy the live screen-recording + human-narration requirement.
+- Action needed: Record the live screen demo + human narration, upload to YouTube (unlisted) or Loom, and paste the playable URL:
+  `TODO(Paste YouTube unlisted or Loom URL after recording and uploading the live demo video)`
 
 ### 4. GitHub repository *
 `github.com/dhaanish597/Verdict` (confirm public visibility after pushing `main` and tags).
