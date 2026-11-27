@@ -5,7 +5,7 @@
 
 From "I want to test this" to a winner live, dead code deleted and the flag archived, with a human approving every risky step.
 
-TODO(10-second GIF of readout and ship recorded in Phase 10)
+![Verdict readout and ship demo](docs/media/verdict-demo.gif)
 
 ## Judging criteria
 
