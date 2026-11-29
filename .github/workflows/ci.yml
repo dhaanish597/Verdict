@@ -32,7 +32,10 @@ jobs:
       # skills-ref needs Python 3.11+, so the skill spec is validated on 3.12 only.
       - name: Validate skill spec
         if: matrix.python-version == '3.12'
-        run: skills-ref validate skills/flagsmith-experiment
+        # PyPI's skills-ref 0.1.1 installs the CLI as `agentskills`; older builds call it `skills-ref`.
+        run: |
+          if command -v skills-ref >/dev/null; then skills-ref validate skills/flagsmith-experiment
+          else agentskills validate skills/flagsmith-experiment; fi
 
   secrets:
     runs-on: ubuntu-latest
