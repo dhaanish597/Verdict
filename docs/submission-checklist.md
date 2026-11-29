@@ -72,9 +72,9 @@ Agents & models tested:
 - Claude Code 2.1.332 with `claude-sonnet-5-5` (headless evals and the recorded demo run). Not tested with Codex CLI or Gemini CLI.
 
 ### [Track 4] Flagsmith Agent Skills: Token count for your demo run
-Demo run shown in the video: `TODO(total tokens from evals/session_tokens.py on the recorded session)`.
+Demo run shown in the video (Claude Code 2.1.332, claude-sonnet-5-5, 8 prompts from plan to archive plus the Production plan): **3,326,165 total tokens** (90 input, 20,785 output, 3,168,055 cache read, 137,235 cache write), $1.07, measured with `evals/session_tokens.py` on the session transcript.
 
-For comparison, measured headless evals on the same task (docs/token-report.md, median of 2 runs, claude-sonnet-5-5): Verdict 2,124,812 total tokens (13,742 output), $3.88, 27 agent turns, checklist 10.5/12. Flagsmith's setup prompt without the skill: 5,028,642 total tokens (29,183 output), $7.61, 49.5 turns, 9.5/12. The Verdict run that finished plan to archive used 2,326,903 tokens and $4.04.
+For comparison, measured headless evals on the same task (docs/token-report.md, median of 2 runs, claude-sonnet-5-5): Verdict 2,124,812 total tokens (13,742 output), $0.82, 27 agent turns, checklist 10.5/12. Flagsmith's setup prompt without the skill: 5,028,642 total tokens (29,183 output), $1.76, 49.5 turns, 9.5/12. The Verdict run that finished plan to archive used 2,326,903 tokens and $0.88.
 
 ## PART 3 OF 3: Feedback (1 required)
 

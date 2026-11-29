@@ -16,7 +16,7 @@ TODO(10-second GIF cut from the live screen recording in Phase 10; a slide-style
 | Creativity | Full lifecycle skill, readout gates, hard production approval, `complete` rollout decision API | [docs/architecture.md](docs/architecture.md) |
 | Demo video | Problem, live run, Flagsmith on screen, under 3 minutes | TODO(YouTube unlisted demo video URL recorded in Phase 10) |
 | Completes the whole job | Plan to archive, with a cleanup PR and verification | [Merged cleanup PR #1](https://github.com/dhaanish597/verdict-demo/pull/1) from eval run verdict-4 |
-| Token efficiency | Measured against Flagsmith's own setup prompt | [docs/token-report.md](docs/token-report.md): median $3.88 and 2.1M tokens vs $7.61 and 5.0M for the baseline |
+| Token efficiency | Measured against Flagsmith's own setup prompt | [docs/token-report.md](docs/token-report.md): median $0.82 and 2.1M tokens vs $1.76 and 5.0M for the baseline |
 | Creative use of the CLI | `--json --jq` reads, `api --input -`, `eval --identity` as a live assertion, chained with `git grep` | [cli.py](skills/flagsmith-experiment/scripts/verdict_lib/cli.py), [ship.py](skills/flagsmith-experiment/scripts/verdict_lib/ship.py) |
 | Safety around production | Hash-bound approvals, hard TTY gate, production guard, snapshots, verify after write | [docs/safety.md](docs/safety.md), [tests/test_core_safety.py](tests/test_core_safety.py) |
 
@@ -117,10 +117,10 @@ Measured on 29 Nov 2026 with Claude Code 2.1.332 and `claude-sonnet-5-5`, same s
 
 | Condition (median of 2 runs) | Total tokens | Output tokens | Cost (USD) | Agent turns | Checklist |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Verdict skill | 2,124,812 | 13,742 | $3.88 | 27 | 10.5/12 |
-| Flagsmith setup prompt (baseline) | 5,028,642 | 29,183 | $7.61 | 49.5 | 9.5/12 |
+| Verdict skill | 2,124,812 | 13,742 | $0.82 | 27 | 10.5/12 |
+| Flagsmith setup prompt (baseline) | 5,028,642 | 29,183 | $1.76 | 49.5 | 9.5/12 |
 
-- **Like for like:** the Verdict run that finished the whole job (verdict-4: plan to archive, [cleanup PR #1](https://github.com/dhaanish597/verdict-demo/pull/1)) used 2.33M tokens and $4.04, against 4.57M and 5.49M tokens ($7.45 and $7.78) for the two baseline runs.
+- **Like for like:** the Verdict run that finished the whole job (verdict-4: plan to archive, [cleanup PR #1](https://github.com/dhaanish597/verdict-demo/pull/1)) used 2.33M tokens and $0.88, against 4.57M and 5.49M tokens ($1.73 and $1.78) for the two baseline runs.
 - **Where the baseline lost points:** it never got Flagsmith's SRM check (it did not set default weights, so `srm_p_value` was null), set no sample size before deciding, and printed environment keys in both runs.
 - **Where Verdict lost points:** in verdict-5 the simulated sample came out `INCONCLUSIVE` (93.5% chance to win, interval crossing zero), so it refused to ship, and the script had no abort turn. That is the gate working, and it costs three checklist items.
 

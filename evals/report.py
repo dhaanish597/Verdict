@@ -63,7 +63,8 @@ def _load_run(run_dir: Path) -> Optional[dict[str, Any]]:
         totals["output_tokens"] += int(usage.get("output_tokens", 0))
         totals["cache_read_input_tokens"] += int(usage.get("cache_read_input_tokens", 0))
         totals["cache_creation_input_tokens"] += int(usage.get("cache_creation_input_tokens", 0))
-        totals["total_cost_usd"] += float(turn.get("total_cost_usd", 0.0))
+        # With --resume, total_cost_usd is the session's running total, so keep the latest value.
+        totals["total_cost_usd"] = max(totals["total_cost_usd"], float(turn.get("total_cost_usd", 0.0)))
         totals["num_turns"] += int(turn.get("num_turns", 1))
         for model_name in turn.get("modelUsage", {}).keys():
             models.add(model_name)

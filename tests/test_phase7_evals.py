@@ -227,3 +227,28 @@ def test_run_simulator_uses_unique_identities_per_flag(tmp_path: Path) -> None:
     argv = json.loads(log.read_text())
     assert argv[argv.index("--run") + 1] == "pricing_cta_v3"
     assert "failed" not in out
+
+
+def test_report_cost_uses_session_running_total_not_sum(tmp_path: Path) -> None:
+    """claude -p --resume reports total_cost_usd as the session's running total; usage is per turn."""
+    run_dir = tmp_path / "results" / "verdict-9"
+    run_dir.mkdir(parents=True)
+    (run_dir / "run-meta.json").write_text(
+        json.dumps({"condition": "verdict", "run": 9, "wall_time_s": 1.0, "flagsmith_state": {}}),
+        encoding="utf-8",
+    )
+    for i, (cost, out_tokens) in enumerate([(0.30, 10), (0.50, 20), (0.80, 30)], start=1):
+        (run_dir / f"0{i}-t.json").write_text(
+            json.dumps({"usage": {"input_tokens": 1, "output_tokens": out_tokens}, "total_cost_usd": cost,
+                        "num_turns": 2, "modelUsage": {"claude-sonnet-5-5": {}}, "result": ""}),
+            encoding="utf-8",
+        )
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("report", REPORT)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    run = mod._load_run(run_dir)
+    assert abs(run["totals"]["total_cost_usd"] - 0.80) < 1e-9
+    assert run["totals"]["output_tokens"] == 60

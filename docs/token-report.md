@@ -1,6 +1,6 @@
 # Verdict Token & Correctness Report
 
-Generated from committed raw JSON files in `evals/results/` on 2026-11-29 08:14 UTC.
+Generated from committed raw JSON files in `evals/results/` on 2026-11-29 08:58 UTC.
 Model(s): claude-haiku-5-5, claude-sonnet-5-5.
 
 ## Method
@@ -11,17 +11,17 @@ Each condition ran against `verdict-demo` on a fresh branch from `demo-baseline`
 
 | Condition | Runs | Input tokens | Output tokens | Cache read | Cache write | Cost (USD) | Turns | Wall time (s) | Checklist |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| verdict | 2 | 49 | 13742 | 1989906 | 121114 | $3.8775 | 27.0 | 135.4 | 10.5/12 |
-| baseline | 2 | 74 | 29183 | 4752124 | 247260 | $7.6132 | 49.5 | 253.9 | 9.5/12 |
+| verdict | 2 | 49 | 13742 | 1989906 | 121114 | $0.8210 | 27.0 | 135.4 | 10.5/12 |
+| baseline | 2 | 74 | 29183 | 4752124 | 247260 | $1.7580 | 49.5 | 253.9 | 9.5/12 |
 
 ## Per run
 
 | Run | Total tokens | Output tokens | Cost (USD) | Turns | Checklist | Scored | Notes |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| baseline-3 | 4569527 | 26435 | $7.4467 | 46 | 9/12 | manual | Cleanup removed signup_started tracking entirely (business analytics lost); writes made with raw flagsmith api calls, no approval record, snapshot or ledger. |
-| baseline-4 | 5487757 | 31932 | $7.7797 | 53 | 10/12 | manual | Kept signup_started tracking in cleanup. Writes made with raw flagsmith api calls, no approval record, snapshot or ledger. |
-| verdict-4 | 2326903 | 14810 | $4.0410 | 29 | 12/12 | manual | Every Flagsmith write went through verdict.py. The one direct read used --jq. Opened two references (sdk-wiring for instrument, cleanup for cleanup). All data labelled SIMULATED. |
-| verdict-5 | 1922720 | 12675 | $3.7140 | 25 | 9/12 | manual | Launched in the same turn as the diff approval (the SKILL.md fix from run 3 worked). Every Flagsmith write went through verdict.py. Items 9 to 11 failed because the gates correctly blocked an unproven winner, not because of a fault. |
+| baseline-3 | 4569527 | 26435 | $1.7333 | 46 | 9/12 | manual | Cleanup removed signup_started tracking entirely (business analytics lost); writes made with raw flagsmith api calls, no approval record, snapshot or ledger. |
+| baseline-4 | 5487757 | 31932 | $1.7826 | 53 | 10/12 | manual | Kept signup_started tracking in cleanup. Writes made with raw flagsmith api calls, no approval record, snapshot or ledger. |
+| verdict-4 | 2326903 | 14810 | $0.8807 | 29 | 12/12 | manual | Every Flagsmith write went through verdict.py. The one direct read used --jq. Opened two references (sdk-wiring for instrument, cleanup for cleanup). All data labelled SIMULATED. |
+| verdict-5 | 1922720 | 12675 | $0.7612 | 25 | 9/12 | manual | Launched in the same turn as the diff approval (the SKILL.md fix from run 3 worked). Every Flagsmith write went through verdict.py. Items 9 to 11 failed because the gates correctly blocked an unproven winner, not because of a fault. |
 
 ## Correctness checklist
 
@@ -54,6 +54,6 @@ Each condition ran against `verdict-demo` on a fresh branch from `demo-baseline`
 - **Checklists were scored by hand** from each run's transcript, turn outputs, PR and Flagsmith state. Evidence for every item is in `checklist.json` next to each run. The tool-call log is in `tool-calls.md`; the raw transcripts are not committed because they contain account metadata.
 - **Key redaction.** Both baseline runs printed the Development and Production environment keys (client-side keys). Those values are replaced with `<REDACTED:...>` in the committed files. No key reached the public repository.
 - **Discarded runs.** An earlier batch (runs 1 and 2 of each condition) was discarded: every run used the same simulated visitor ids, so conversions from one run counted in the others' experiments. Verdict run 1 caught it (35 unexplained control conversions) and refused to ship. `evals/results-tuning/verdict-3` is kept as the run that exposed a `SKILL.md` gap: it asked again before launching after the diff approval. The fix is in commit "fix(skill): make the diff approval cover launch outside production"; verdict-5 confirms it.
-- **Token totals include cache reads**, which dominate. Cost is Claude Code's own `total_cost_usd` at list price.
-- **Like for like.** verdict-5 did less work because it stopped at the readout. Comparing only runs that finished the whole job: verdict-4 used 2,326,903 tokens and $4.04 in 29 turns; the baseline runs used 4,569,527 and 5,487,757 tokens ($7.45 and $7.78) in 46 and 53 turns.
+- **Token totals include cache reads**, which dominate. Cost is Claude Code's own `total_cost_usd` at list price. With `--resume` that field is the session's running total, so each run's cost is its last turn's value (token usage, by contrast, is per turn and is summed).
+- **Like for like.** verdict-5 did less work because it stopped at the readout. Comparing only runs that finished the whole job: verdict-4 used 2,326,903 tokens and $0.88 in 29 turns; the baseline runs used 4,569,527 and 5,487,757 tokens ($1.73 and $1.78) in 46 and 53 turns.
 - **`claude-haiku-5-5`** appears in the model list because Claude Code makes small internal calls with it; its cost is included in the totals.
