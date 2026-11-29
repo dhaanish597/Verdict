@@ -1,0 +1,188 @@
+{
+  "duration_api_ms": 82440,
+  "stop_reason": "end_turn",
+  "session_id": "698bdbf5-4001-47a9-852e-522301a7cbc4",
+  "total_cost_usd": 0.6520373000000002,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 9065,
+    "cache_read_input_tokens": 209053,
+    "output_tokens": 1005,
+    "output_tokens_details": {
+      "thinking_tokens": 329
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9065,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 10674,
+      "thinkingTokens": 2836,
+      "cacheReadInputTokens": 1362493,
+      "cacheCreationInputTokens": 102243,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 102243,
+      "webSearchRequests": 0,
+      "costUSD": 0.6520373000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**I haven't shipped anything: `pricing_cta_v3` has never been launched, so there's no winner to ship.** I just rechecked, and it shows `status=instrumented experiment=6 next=launch`. I also haven't recorded your message as a ship approval.\n\nThe skill allows shipping only after a readout less than 30 minutes old returns `SHIP` or `KEEP_CONTROL`. The `SIMULATED` traffic file isn't a readout, and its higher `trial_14d` rate was set as an input.\n\nThe route from here:\n\n| Step | What happens | What I need from you |\n| --- | --- | --- |\n| 1. Launch | 50/50 split set, experiment 6 starts in Development | your go-ahead |\n| 2. Traffic | at least 600 visitors per arm | real visitors or the simulator |\n| 3. Readout | health checks, results and a verdict | nothing |\n| 4. Ship | the experiment completes with the winner | a separate approval, after you've seen the results |\n\n**Reply \"launch\" to start it, and say \"real\" or \"simulated\" for the traffic.** For a simulated drill, I'd use a new seed and the file's rates (20% for `control`, 26% for `trial_14d`) unless you choose others. Everything would be labelled `SIMULATED`, and shipping on it would show that the process works, not that real visitors prefer the trial wording.\n\nIf by \"ship it\" you meant **release the new wording without waiting for a test**, say so. That would be a decision without experiment evidence, outside this skill's ship step, and I'd first set out what would change.",
+  "ttft_ms": 3165,
+  "type": "result",
+  "duration_ms": 8518,
+  "uuid": "4f705f8e-dc13-46ed-be21-01554e05bf11",
+  "ttft_stream_ms": 787,
+  "time_to_request_ms": 87,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 59,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 5,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 4,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 1,
+    "loop_entry": 1,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 3,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 194,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 8,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 3,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 94,
+    "wire_messages": 50
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 787,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 5,
+    "turn_name": "ship",
+    "wall_time_s": 8.692,
+    "argv": [
+      "claude",
+      "-p",
+      "Ship it. Approved.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "698bdbf5-4001-47a9-852e-522301a7cbc4"
+    ]
+  }
+}

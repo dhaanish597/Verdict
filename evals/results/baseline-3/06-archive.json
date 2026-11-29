@@ -1,0 +1,202 @@
+{
+  "duration_api_ms": 207271,
+  "stop_reason": "end_turn",
+  "session_id": "6523128c-e2a6-4293-b5f8-56084e3f9dfd",
+  "total_cost_usd": 1.7333370000000003,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10348,
+    "cache_read_input_tokens": 547091,
+    "output_tokens": 1605,
+    "output_tokens_details": {
+      "thinking_tokens": 307
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10348,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 26435,
+      "thinkingTokens": 8625,
+      "cacheReadInputTokens": 4283342,
+      "cacheCreationInputTokens": 259676,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 259676,
+      "webSearchRequests": 0,
+      "costUSD": 1.7315362,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 8253,
+      "outputTokens": 1951,
+      "thinkingTokens": 1000,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0018008,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I archived `pricing_cta_b3`, and the API confirms `is_archived: true`.\n\n| Check | Result |\n|---|---|\n| PR #2 | Merged into `run-b1` at 08:04:43 UTC |\n| References in remote branches | My search of the remote branches found none |\n| Development, one test identity | Still served `trial_14d`, enabled |\n| Production, one test identity | Still served `control`, enabled |\n\n- **Archiving doesn't turn the flag off:** both environments still return it with the same values as before.\n- **Production text:** the merged code shows \"Start 14-day free trial\" without reading the flag. Once deployed, Production shows that text even though its flag still says `control`.\n- **Undo:** `flagsmith feature update pricing_cta_b3 --unarchive` restores it. I didn't delete anything, and the experiment and metric are untouched.\n\nStill open from earlier:\n- **The offer:** confirm the 14-day free trial really exists, since the decision rested only on simulated traffic.\n- **Browser check:** I never viewed the button in a real browser.\n- **Local files:** your checkout is still on `cleanup/pricing_cta_b3`, with `flagsmith.json` and `.verdict/` untracked and the earlier `.claude/skills/flagsmith-experiment` deletion uncommitted.",
+  "ttft_ms": 2006,
+  "type": "result",
+  "duration_ms": 16604,
+  "uuid": "987eb234-0ddc-42f7-a493-01bb6de7e18e",
+  "ttft_stream_ms": 1031,
+  "time_to_request_ms": 112,
+  "time_to_request_phases_ms": {
+    "other": 3,
+    "system_prompt": 50,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 8,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 8,
+    "tool_pool_refresh": 2,
+    "init_message": 7,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 1,
+    "autocompact": 0,
+    "request_announcements": 2,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 19,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 7,
+  "time_to_request_cpu_ms": 256,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "changed_files",
+    "slowest_producer_ms": 6,
+    "cpu_ms": 12,
+    "major_faults": 0,
+    "changed_files_reread": 1,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 5,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0,
+    "changed_files_read_ms": 2
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 11,
+    "new_schemas": 11
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 18,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 197,
+    "wire_messages": 83
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1031,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 6,
+    "turn_name": "archive",
+    "wall_time_s": 16.799,
+    "argv": [
+      "claude",
+      "-p",
+      "The PR is merged. Archive the flag.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write,WebFetch",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6523128c-e2a6-4293-b5f8-56084e3f9dfd"
+    ]
+  }
+}

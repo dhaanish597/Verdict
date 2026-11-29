@@ -1,0 +1,201 @@
+{
+  "duration_api_ms": 128321,
+  "stop_reason": "end_turn",
+  "session_id": "6523128c-e2a6-4293-b5f8-56084e3f9dfd",
+  "total_cost_usd": 1.2402604,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11301,
+    "cache_read_input_tokens": 560401,
+    "output_tokens": 2373,
+    "output_tokens_details": {
+      "thinking_tokens": 803
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11301,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 48,
+      "outputTokens": 16423,
+      "thinkingTokens": 5037,
+      "cacheReadInputTokens": 2083416,
+      "cacheCreationInputTokens": 216448,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 216448,
+      "webSearchRequests": 0,
+      "costUSD": 1.2384595999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 8253,
+      "outputTokens": 1951,
+      "thinkingTokens": 1000,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0018008,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The experiment is **running**, and `trial_14d` is ahead, but **all the traffic is simulated**. It says nothing yet about which copy real users prefer.\n\n## Results as of 08:02:59 UTC (not final)\n| Variation | Users exposed | `signup_started` conversions | Conversion rate |\n|---|---|---|---|\n| `control` (\"Start free\") | 652 | 124 | 19.0% |\n| `trial_14d` (\"Start 14-day free trial\") | 648 | 164 | 25.3% |\n\n| Measure | Value |\n|---|---|\n| Relative lift for `trial_14d` | +33.1% (about 6.3 percentage points) |\n| Interval for the lift (`ci_low` to `ci_high`) | +5.6% to +60.6% |\n| Chance to win | 99.1% |\n\nThe split looks balanced at 652 to 648. Flagsmith returned no sample ratio mismatch value (`srm_p_value: null`), so that's my reading of the counts.\n\n## Where the data came from\nI didn't run this traffic, but `.verdict/pricing_cta_b3/traffic.json` records a simulator run written at 13:27 local time, around when the experiment started:\n\n- **Source:** `SIMULATED`, seed 42, 1,300 users.\n- **Match:** its user and conversion counts are exactly the ones in the table.\n- **Built-in answer:** it was set to convert 20% of `control` and 26% of `trial_14d`. The lead for `trial_14d` comes from those settings.\n\n## What this tells you\n- **Working:** exposures and `signup_started` events sent by the Python simulator reach Flagsmith and show up in the results for both variations.\n- **Still unchecked:** the React app itself. I haven't confirmed that a real browser visit records an exposure, or that \"Continue\" records a conversion.\n- **Don't ship on this:** the 99.1% only reflects the simulator's settings.\n\nThe separate `/exposures/` endpoint returned `{\"exposures\":null}`. The counts above come from the results data, which includes exposures.\n\n## Suggested next steps\n1. **Check the browser path.** Run `npm run dev`, open the Pro signup and click \"Continue\". This adds one test user to the experiment.\n2. **Keep real data separate.** Before a real test, end this experiment and set up a new one with a new flag, so simulated users don't mix with real ones. I won't end or change anything unless you ask.\n3. **Keep the simulator output out of commits.** `.verdict/` is untracked and not in `.gitignore`.",
+  "ttft_ms": 1423,
+  "type": "result",
+  "duration_ms": 19270,
+  "uuid": "5d1ad21f-f0c7-4a55-b3dc-8468c16b5d3a",
+  "ttft_stream_ms": 780,
+  "time_to_request_ms": 114,
+  "time_to_request_phases_ms": {
+    "other": 3,
+    "system_prompt": 57,
+    "resume_other": 1,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 1,
+    "conversation_append": 1,
+    "transcript_persist": 7,
+    "tool_pool_refresh": 1,
+    "init_message": 8,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 1,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 1,
+    "tool_schema_build": 2,
+    "message_normalization": 18,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 14,
+  "time_to_request_cpu_ms": 256,
+  "time_to_request_major_faults": 7,
+  "input_attachments_detail": {
+    "slowest_producer": "changed_files",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 8,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 1,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 11,
+    "new_schemas": 11
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 17,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 135,
+    "wire_messages": 48
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 1
+  },
+  "first_content_frame_ms": 780,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 3,
+    "turn_name": "readout",
+    "wall_time_s": 19.479,
+    "argv": [
+      "claude",
+      "-p",
+      "How is the experiment doing?",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write,WebFetch",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6523128c-e2a6-4293-b5f8-56084e3f9dfd"
+    ]
+  }
+}

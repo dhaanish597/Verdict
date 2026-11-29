@@ -1,0 +1,201 @@
+{
+  "duration_api_ms": 194333,
+  "stop_reason": "end_turn",
+  "session_id": "6523128c-e2a6-4293-b5f8-56084e3f9dfd",
+  "total_cost_usd": 1.6211739,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14719,
+    "cache_read_input_tokens": 1034857,
+    "output_tokens": 4293,
+    "output_tokens_details": {
+      "thinking_tokens": 1399
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14719,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 68,
+      "outputTokens": 24830,
+      "thinkingTokens": 8318,
+      "cacheReadInputTokens": 3736251,
+      "cacheCreationInputTokens": 249328,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 249328,
+      "webSearchRequests": 0,
+      "costUSD": 1.6193731,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 8253,
+      "outputTokens": 1951,
+      "thinkingTokens": 1000,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0018008,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I opened [PR #2](https://github.com/dhaanish597/verdict-demo/pull/2) against `run-b1`. It's open and mergeable, and I haven't merged it. GitHub shows no status checks on it.\n\n## What changed\n| File | Change |\n|---|---|\n| `src/App.tsx` | The Pro button now always reads \"Start 14-day free trial\" |\n| `src/App.test.tsx` | New test for that text |\n\nI removed the rest of the experiment code: the flag read, event setup, visitor identification, the page-close flush and `signup_started` tracking. None of it had been committed, so it doesn't appear in the PR or its history. If you want to keep tracking `signup_started`, I can add it back.\n\n**Checks:** the new test failed before the text change. All 3 tests now pass, the typecheck is clean, the build succeeds, and no experiment references remain in `src/`.\n\n## Before you merge\nThese are also in the PR description:\n\n1. **Merging makes the new text unconditional.** Any environment that deploys it shows the trial text, including Production, where the flag still served `control` when I checked.\n2. **The evidence is simulated.** The 19.0% against 25.3% result doesn't show that real users prefer this text.\n3. **Check the offer exists.** Confirm there really is a 14-day free trial; this PR changes only the button text.\n4. **Check it in a browser.** I haven't done that.\n\nThe repository is public, so the PR description and its experiment numbers are visible to anyone.\n\n## Left out of the PR\n- **Local files:** `flagsmith.json` and `.verdict/` are still untracked on your machine.\n- **Earlier deletion:** the removal of `.claude/skills/flagsmith-experiment` was there before I started, so I didn't commit it.\n- **Flagsmith:** I didn't change the `pricing_cta_b3` flag. Archive or delete it only after no deployed code reads it.\n\nYour local checkout is now on `cleanup/pricing_cta_b3`.",
+  "ttft_ms": 7187,
+  "type": "result",
+  "duration_ms": 42771,
+  "uuid": "3a640106-3aa5-4a56-92bd-92bc443fdfab",
+  "ttft_stream_ms": 812,
+  "time_to_request_ms": 123,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 63,
+    "resume_other": 1,
+    "process_user_input": 1,
+    "input_attachments": 6,
+    "input_hooks": 1,
+    "conversation_append": 1,
+    "transcript_persist": 9,
+    "tool_pool_refresh": 1,
+    "init_message": 7,
+    "init_frame_send": 1,
+    "engine_pickup": 1,
+    "loop_entry": 1,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 17,
+    "client_creation": 1,
+    "request_build": 4
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 23,
+  "time_to_request_cpu_ms": 268,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "changed_files",
+    "slowest_producer_ms": 3,
+    "cpu_ms": 9,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 3,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 11,
+    "new_schemas": 11
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 17,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 174,
+    "wire_messages": 68
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 812,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 5,
+    "turn_name": "cleanup",
+    "wall_time_s": 42.96,
+    "argv": [
+      "claude",
+      "-p",
+      "Clean up the experiment code and open a PR against run-b1.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write,WebFetch",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6523128c-e2a6-4293-b5f8-56084e3f9dfd"
+    ]
+  }
+}

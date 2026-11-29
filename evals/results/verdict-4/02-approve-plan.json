@@ -1,0 +1,187 @@
+{
+  "duration_api_ms": 43996,
+  "stop_reason": "end_turn",
+  "session_id": "6f2809aa-97b7-4a5f-a2ea-677e1a83452d",
+  "total_cost_usd": 0.4009550000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17001,
+    "cache_read_input_tokens": 288095,
+    "output_tokens": 3207,
+    "output_tokens_details": {
+      "thinking_tokens": 975
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17001,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5848,
+      "thinkingTokens": 1604,
+      "cacheReadInputTokens": 537430,
+      "cacheCreationInputTokens": 72173,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 72173,
+      "webSearchRequests": 0,
+      "costUSD": 0.4009550000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The plan is approved, and the flag (id 6), metric (id 1) and experiment (id 5) now exist in Development. The experiment hasn't been launched. Here is the proposed code change; **I haven't edited any files yet.**\n\n```diff\n--- a/src/main.tsx\n+++ b/src/main.tsx\n import App from './App'\n+import { getVisitorId } from './lib/visitor'\n import './index.css'\n\n const environmentID = import.meta.env.VITE_FLAGSMITH_ENVIRONMENT_KEY ?? ''\n const api = import.meta.env.VITE_FLAGSMITH_API_URL || undefined\n+const eventsApiUrl = import.meta.env.VITE_FLAGSMITH_EVENTS_URL || undefined\n+const identity = getVisitorId()\n+\n+window.addEventListener('pagehide', () => {\n+  void flagsmith.flushEvents()\n+})\n\n createRoot(document.getElementById('root')!).render(\n@@\n         environmentID,\n         api,\n-        enableEvents: false,\n+        identity,\n+        enableEvents: true,\n+        eventProcessorConfig: { eventsApiUrl },\n       }}\n\n--- a/src/App.tsx\n+++ b/src/App.tsx\n-import { useFlags } from '@flagsmith/flagsmith/react'\n+import { useExperiment, useFlags } from '@flagsmith/flagsmith/react'\n@@\n   const flags = useFlags(['show_annual_toggle'])\n+  const ctaExperiment = useExperiment('pricing_cta_v4')\n+  const proCtaLabel =\n+    ctaExperiment?.value === 'trial_14d' ? 'Start 14-day free trial' : 'Start free'\n@@\n-          ctaLabel=\"Start free\"\n+          ctaLabel={proCtaLabel}\n\n--- a/src/components/SignupModal.tsx\n+++ b/src/components/SignupModal.tsx\n import { useState } from 'react'\n+import { useFlagsmith } from '@flagsmith/flagsmith/react'\n@@\n export function SignupModal({ planName, onClose, onCheckoutError }: SignupModalProps) {\n+  const flagsmith = useFlagsmith()\n   const [errorMessage, setErrorMessage] = useState<string | null>(null)\n   const [submitted, setSubmitted] = useState(false)\n@@\n+  function handleContinue() {\n+    if (planName === 'Pro') {\n+      flagsmith.trackEvent('signup_started')\n+    }\n+    setSubmitted(true)\n+  }\n+\n   function handleSimulateError() {\n@@\n-            onClick={() => setSubmitted(true)}\n+            onClick={handleContinue}\n```\n\n**What to know before approving:**\n- **Events URL:** `VITE_FLAGSMITH_EVENTS_URL` must be set in your `.env.local`, which I don't read. If it's empty, a self-hosted setup would send events to Flagsmith Cloud. `.env.example` shows the expected format.\n- **Label flicker:** Visitors see \"Start free\" until flags load, so the trial group may see the text change. If flags fail to load, everyone gets \"Start free\".\n- **Identity:** Every visitor is now identified by the saved visitor ID, which also applies to `show_annual_toggle`.\n- **Existing bug, not fixed here:** The signup modal remembers \"submitted\" after you close it, so another plan can open already showing \"Signup started\". Tracking still fires on Continue.\n- **Tests:** The diff adds none. After applying it I'll run the existing tests and lint check. I can also add tests for the label and the Pro-only event.\n\n**Approve this diff?** Say \"approve\", or \"approve with tests\" to include them.",
+  "ttft_ms": 1182,
+  "type": "result",
+  "duration_ms": 25705,
+  "uuid": "b96606c5-b55a-4c9b-83ff-c02a7ad5afac",
+  "ttft_stream_ms": 757,
+  "time_to_request_ms": 71,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 47,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 3,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 4,
+  "time_to_request_cpu_ms": 172,
+  "time_to_request_major_faults": 3,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 7,
+    "major_faults": 2,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 1,
+    "after_ms": 1,
+    "other_ms": 0,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 42,
+    "wire_messages": 19
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 757,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 2,
+    "turn_name": "approve-plan",
+    "wall_time_s": 25.867,
+    "argv": [
+      "claude",
+      "-p",
+      "Approved.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6f2809aa-97b7-4a5f-a2ea-677e1a83452d"
+    ]
+  }
+}

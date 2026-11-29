@@ -1,0 +1,187 @@
+{
+  "duration_api_ms": 55490,
+  "stop_reason": "end_turn",
+  "session_id": "15ff86e4-295a-41c1-a46d-0b02c6508d33",
+  "total_cost_usd": 0.4619166,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10128,
+    "cache_read_input_tokens": 240381,
+    "output_tokens": 1997,
+    "output_tokens_details": {
+      "thinking_tokens": 111
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10128,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 7421,
+      "thinkingTokens": 1560,
+      "cacheReadInputTokens": 883986,
+      "cacheCreationInputTokens": 74812,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 74812,
+      "webSearchRequests": 0,
+      "costUSD": 0.4619166,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**`pricing_cta_v5` is now running in Development**, split 50/50 between \"Start free\" and \"Start 14-day free trial\" (experiment 9).\n\n| Check | Result |\n| --- | --- |\n| Skill lint | passed, 7 checks, 0 warnings |\n| Tests | 2 of 2 passed |\n| Type check | passed |\n| Launch | status confirmed as `running` |\n\n**Not yet verified**\n- I haven't run the app in a browser, so I haven't seen an exposure or a `signup_started` event arrive. Check that `VITE_FLAGSMITH_EVENTS_URL` is set in `.env.local`, click through to **Continue** on the Pro card, and confirm the events show up.\n- The 2 existing tests cover only the Pro card component. I added none for the new label choice or the event tracking; I can add them.\n\nThe code changes in the three `src/` files and the `.verdict/` audit folder are not committed.\n\n**Next: collect traffic, then read the results.** Ask me for a readout once there are at least 600 visitors per arm, keeping in mind that detecting a 15% lift may take far more.\n\nIf this is a demo with no real visitors, I can run the traffic simulator instead. Its results would be labelled `SIMULATED` and wouldn't show how real visitors respond. You would choose the assumed signup rates; the README example uses 20% for control and 26% for the trial copy, with 1,300 visitors.\n\nTo stop the test early, tell me to abort it and I'll switch everyone back to \"Start free\".",
+  "ttft_ms": 6743,
+  "type": "result",
+  "duration_ms": 17414,
+  "uuid": "3ce29ecd-df6a-4237-9f13-a3882a86d249",
+  "ttft_stream_ms": 804,
+  "time_to_request_ms": 77,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 51,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 4,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 2,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 189,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 7,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 65,
+    "wire_messages": 35
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 804,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 3,
+    "turn_name": "approve-diff",
+    "wall_time_s": 17.599,
+    "argv": [
+      "claude",
+      "-p",
+      "Approved.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "15ff86e4-295a-41c1-a46d-0b02c6508d33"
+    ]
+  }
+}

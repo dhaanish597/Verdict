@@ -9,20 +9,17 @@ Deadline: **Sun 29 Nov 2026, 8:00 PM IST** (target submit: **4:00 PM IST**).
 Verdict
 
 ### 2. Which tracks are you entering? *
-Track 4: Flagsmith Agent Skills (enter Track 04 only; one project, one track).
+Tick **[Track 4] Flagsmith Agent Skills**. Recommended: also tick **[Track 2] AI Agents and Feature Flags**. The live rules (rule 05, checked 29 Nov) say "You can enter more than one track, and your project is judged in each track you enter", and Track 2's criteria (CLI/API, saves real time, a human approves changes, clear output) match Verdict. The Track 2 answer is below.
 
 ### 3. Demo video *
-- **Status:** NOT YET RECORDED. Screen recording of the live app/dashboard and real human narration must be captured on the host Mac following `docs/demo-script.md` (which contains the exact 2:40 shot list, word-for-word narration script, `"Simulated traffic"` overlay cues, and FFmpeg assembly commands).
-- Note: `docs/media/verdict-demo.mp4` is a slide-style storyboard preview only and does **not** satisfy the live screen-recording + human-narration requirement.
-- Action needed: Record the live screen demo + human narration, upload to YouTube (unlisted) or Loom, and paste the playable URL:
-  `TODO(Paste YouTube unlisted or Loom URL after recording and uploading the live demo video)`
+Form rule: under 3 minutes, on YouTube or Loom, public or unlisted.
+`TODO(Paste the YouTube unlisted or Loom URL of the live recording)`
 
 ### 4. GitHub repository *
-`github.com/dhaanish597/Verdict` (confirm public visibility after pushing `main` and tags).
+https://github.com/dhaanish597/Verdict (public; companion app: https://github.com/dhaanish597/verdict-demo)
 
 ### 5. Live demo or deployment (optional)
-`verdict-demo` includes `.github/workflows/deploy-pages.yml` to deploy the static Vite pricing app to GitHub Pages automatically once pushed and Pages is enabled (Source: GitHub Actions).
-- `TODO(Optional: paste GitHub Pages URL after enabling Pages on verdict-demo, or leave blank)`
+https://dhaanish597.github.io/verdict-demo/ (the static pricing app before instrumentation; the experiment itself runs against local Flagsmith, so the hosted page shows the default copy)
 
 ### 6. What did you build, and what problem does it solve? *
 Verdict is a Flagsmith Agent Skill (`skills/flagsmith-experiment/`) that takes a coding agent through the entire A/B testing lifecycle: plan, provision, instrument, launch, readout, ship, cleanup PR, and archive, plus an abort kill switch and restore plan.
@@ -44,7 +41,14 @@ Every lifecycle step is a Flagsmith operation driven through the Flagsmith CLI v
 - Archive: `feature update <flag> --archive`, verified by absence from `feature list --json` only after `git grep` confirms zero code references remain on `origin/<branch>`.
 - Companion app & simulator (`verdict-demo`): `@flagsmith/flagsmith` 12.6.0 (`useExperiment`, `identify`, `trackEvent`, `flushEvents`) and Python SDK `flagsmith` 6.7.0 (`get_experiment_flag`, `track_event`, `flush_events`, `close`) against self-hosted Flagsmith 2.295.2 with the `flagsmith_database` warehouse.
 
-## PART 2 OF 3: Track Details (Track 4 only; skip Tracks 1, 2, 3)
+## PART 2 OF 3: Track Details (answer Track 4, and Track 2 if ticked; skip Tracks 1 and 3)
+
+### [Track 2] AI Agents and Feature Flags: How does your agent work with Flagsmith?
+Verdict is an Agent Skill that a coding agent (tested with Claude Code) follows to run a whole A/B test with the **Flagsmith CLI**: plan, create the multivariate flag, keyed variations, metric and experiment, wire the SDK into the app, launch, read the results, ship the winner, open a PR that deletes the losing code, and archive the flag. The agent only reads Flagsmith directly (`flagsmith ... --json --jq`); every write goes through one script, `verdict.py`, which calls the CLI and verifies each write.
+
+Time saved: the setup that Flagsmith's own prompt walks through by hand (flag, variations, metric, experiment, SDK wiring), plus the readout, ship, cleanup PR and archive, happens from about seven plain requests. The measured token and turn numbers are in `docs/token-report.md`.
+
+Where a human approves: the agent cannot write anything before the plan is approved, cannot launch before the code diff is approved, and cannot ship or archive without approval. Each approval is bound to a SHA-256 hash of exactly what was approved, so changing the plan or the code voids it. In production the agent cannot approve at all: the human runs `verdict.py approve --hard` in their own terminal and types the environment name. The readout refuses to call a winner on a sample-ratio mismatch, too little data, or an interval that crosses zero.
 
 ### [Track 4] Flagsmith Agent Skills: What does your skill do?
 Verdict (`skills/flagsmith-experiment/SKILL.md`, 121 lines, validated with `skills-ref validate`) guides any Agent Skills-compatible coding agent through the full 8-phase experiment workflow:
@@ -65,10 +69,12 @@ Production safety:
 - Abort (`verdict.py abort --to control|disable`) stays soft-gated everywhere so kill switches stay fast.
 
 Agents & models tested:
-- `TODO(Fill exact Claude Code model ID from Phase 6/7 live runs, plus any Codex CLI / Gemini CLI portability check results)`
+- Claude Code 2.1.332 with `claude-sonnet-5-5` (headless evals and the recorded demo run). Not tested with Codex CLI or Gemini CLI.
 
 ### [Track 4] Flagsmith Agent Skills: Token count for your demo run
-`TODO(Paste exact measured input/output/cache tokens, cost USD, turns, and 12/12 checklist score from docs/token-report.md after running evals/run_eval.py and evals/report.py in Phase 7. Never estimate.)`
+Demo run shown in the video: `TODO(total tokens from evals/session_tokens.py on the recorded session)`.
+
+For comparison, measured headless evals on the same task (docs/token-report.md, median of 2 runs, claude-sonnet-5-5): Verdict 2,124,812 total tokens (13,742 output), $3.88, 27 agent turns, checklist 10.5/12. Flagsmith's setup prompt without the skill: 5,028,642 total tokens (29,183 output), $7.61, 49.5 turns, 9.5/12. The Verdict run that finished plan to archive used 2,326,903 tokens and $4.04.
 
 ## PART 3 OF 3: Feedback (1 required)
 

@@ -1,0 +1,188 @@
+{
+  "duration_api_ms": 77388,
+  "stop_reason": "end_turn",
+  "session_id": "6f2809aa-97b7-4a5f-a2ea-677e1a83452d",
+  "total_cost_usd": 0.6326191000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 8592,
+    "cache_read_input_tokens": 208942,
+    "output_tokens": 828,
+    "output_tokens_details": {
+      "thinking_tokens": 110
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8592,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 10025,
+      "thinkingTokens": 2211,
+      "cacheReadInputTokens": 1304291,
+      "cacheCreationInputTokens": 100467,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 100467,
+      "webSearchRequests": 0,
+      "costUSD": 0.6326191000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I shipped `trial_14d` (\"Start 14-day free trial\") as the winner of `pricing_cta_v4` in Development. Experiment 5 is completed, and 5 of 5 test evaluations returned the expected result (`verified=5/5`).\n\n**The decision rests on SIMULATED data (seed 42).** I refreshed the readout just before shipping and it was unchanged: 99.4% chance to win, +36.5% lift (95% CI +8.0% to +65.0%). The simulator was set up to favour the trial label, so don't cite this as evidence of real visitor behaviour.\n\n**Not done yet**\n- The code still reads the flag, and the changes are uncommitted on `run-v2`.\n- I haven't confirmed in a browser that the React app's events reach Flagsmith.\n- The flag isn't archived.\n\n**Next: code cleanup.** If you say \"go ahead\", I'll:\n1. Find every reference to the flag.\n2. Make \"Start 14-day free trial\" the fixed Pro button label and remove the experiment lookup.\n3. Keep `signup_started` tracking, along with the events setup it needs.\n4. Run the tests, then show you the diff before committing.\n\nI'll ask again before committing, pushing or opening the pull request. Archiving the flag comes only after that pull request is merged and needs its own approval.",
+  "ttft_ms": 1509,
+  "type": "result",
+  "duration_ms": 11974,
+  "uuid": "1055ab45-8be2-4bc7-aed8-67b21ab0f2e7",
+  "ttft_stream_ms": 770,
+  "time_to_request_ms": 81,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 49,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 5,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 4,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 3,
+    "client_creation": 2,
+    "request_build": 6
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 7,
+  "time_to_request_cpu_ms": 193,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 7,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 2,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 1,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 84,
+    "wire_messages": 45
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 2,
+    "headers_ms": 0,
+    "cache_break_record_ms": 3,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 770,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 5,
+    "turn_name": "ship",
+    "wall_time_s": 12.149,
+    "argv": [
+      "claude",
+      "-p",
+      "Ship it. Approved.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6f2809aa-97b7-4a5f-a2ea-677e1a83452d"
+    ]
+  }
+}

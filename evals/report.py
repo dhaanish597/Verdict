@@ -102,6 +102,8 @@ def _load_run(run_dir: Path) -> Optional[dict[str, Any]]:
         "totals": totals,
         "checklist": checks,
         "isolation": meta.get("isolation", {}),
+        "notes": str(checklist_override.get("process_notes", "")),
+        "scored": "manual" if checklist_override else "heuristic",
     }
 
 
@@ -122,7 +124,30 @@ def _median_totals(runs: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def render_report(runs: list[dict[str, Any]]) -> str:
+def _total_tokens(totals: dict[str, Any]) -> int:
+    keys = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+    return int(sum(totals[k] for k in keys))
+
+
+def _per_run_lines(runs: list[dict[str, Any]]) -> list[str]:
+    lines = [
+        "",
+        "## Per run",
+        "",
+        "| Run | Total tokens | Output tokens | Cost (USD) | Turns | Checklist | Scored | Notes |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+    ]
+    for r in runs:
+        t = r["totals"]
+        score = sum(1 for v in r["checklist"].values() if v)
+        lines.append(
+            f"| {r['dir']} | {_total_tokens(t)} | {int(t['output_tokens'])} | ${t['total_cost_usd']:.4f} | "
+            f"{t['num_turns']} | {score}/12 | {r.get('scored', 'heuristic')} | {r.get('notes', '')} |"
+        )
+    return lines
+
+
+def render_report(runs: list[dict[str, Any]], caveats: str = "") -> str:
     by_cond = {
         "verdict": [r for r in runs if r["condition"] == "verdict"],
         "baseline": [r for r in runs if r["condition"] == "baseline"],
@@ -160,6 +185,7 @@ def render_report(runs: list[dict[str, Any]]) -> str:
             f"{med['score']:.1f}/12 |"
         )
 
+    lines.extend(_per_run_lines(runs))
     lines.extend(["", "## Correctness checklist", "", "| Item | Verdict | Baseline |", "| --- | --- | --- |"])
     for label, key in CHECKLIST_ITEMS:
         v_cell = (
@@ -183,6 +209,8 @@ def render_report(runs: list[dict[str, Any]]) -> str:
             "- Checklist items without a manual `checklist.json` override are scored heuristically from saved turn outputs and Flagsmith state.",
         ]
     )
+    if caveats.strip():
+        lines.extend(["", caveats.strip()])
     return "\n".join(lines) + "\n"
 
 
@@ -206,7 +234,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"report=refused error=no_results hint=\"No run-meta.json found in {args.results_dir}\"")
         return 3
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(render_report(runs), encoding="utf-8")
+    caveats_path = args.results_dir / "CAVEATS.md"
+    caveats = caveats_path.read_text(encoding="utf-8") if caveats_path.exists() else ""
+    args.output.write_text(render_report(runs, caveats), encoding="utf-8")
     print(f"report=ok runs={len(runs)} output={args.output}")
     return 0
 

@@ -1,0 +1,185 @@
+{
+  "duration_api_ms": 24491,
+  "stop_reason": "end_turn",
+  "session_id": "15ff86e4-295a-41c1-a46d-0b02c6508d33",
+  "total_cost_usd": 0.2647044,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 51133,
+    "cache_read_input_tokens": 296844,
+    "output_tokens": 3046,
+    "output_tokens_details": {
+      "thinking_tokens": 892
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 51133,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3046,
+      "cacheReadInputTokens": 296844,
+      "cacheCreationInputTokens": 51133,
+      "webSearchRequests": 0,
+      "costUSD": 0.2647044,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 892,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 51133,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The plan for `pricing_cta_v5` is ready for your approval.** Nothing has been written to Flagsmith yet; the only new files are local, in `.verdict/pricing_cta_v5/`. Preflight passed (Development, warehouse connected), and no existing flag has this name.\n\n| | |\n| --- | --- |\n| **Hypothesis** | \"Start 14-day free trial\" raises `signup_started` by at least 15% over \"Start free\" |\n| **Variations** | `control` (\"Start free\") 50%, `trial_14d` (\"Start 14-day free trial\") 50% |\n| **Rollout** | 100% |\n| **Goal metric** | `signup_started`, occurrence, expected to increase |\n| **Guardrails** | none |\n| **Minimum sample** | 600 identities per arm |\n| **Visitor ID** | stored in localStorage (`src/lib/visitor.ts`) |\n| **Exposure** | `src/App.tsx` (Pro card) |\n| **Conversion** | `src/components/SignupModal.tsx` |\n| **Plan SHA** | `65d372af2651` |\n\nPlease check these choices, which I made for you:\n\n- **Where success counts:** `signup_started` would fire on **Continue** in the modal, for the Pro plan only. If you mean the card button click itself, say so.\n- **Lift and sample size:** the 15% target and the 600 minimum are my defaults. If the baseline is around 20% (a guess), reliably detecting a 15% relative lift (80% power, 5% significance) takes about **2,900 per arm**. At 600, a real lift of that size could easily come out inconclusive. I can raise the minimum if you expect enough traffic.\n- **Trial claim:** confirm that Pro really offers a 14-day trial, since half of visitors will see that promise.\n- **Guardrail:** none is set. I can add one if there's an event you don't want to get worse.\n\n**Reply \"approve\" to accept the plan, or tell me what to change.** After approval I'll create the flag, metric and experiment, then show you the code diff before editing anything.",
+  "ttft_ms": 1387,
+  "type": "result",
+  "duration_ms": 25877,
+  "uuid": "98ba303d-880e-40ef-a668-2c0f8400f537",
+  "ttft_stream_ms": 812,
+  "time_to_request_ms": 85,
+  "time_to_request_phases_ms": {
+    "other": 3,
+    "system_prompt": 59,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 5,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 1,
+    "tool_pool_refresh": 1,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 2,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 200,
+  "time_to_request_major_faults": 3,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 6,
+    "major_faults": 3,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 1,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 812,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 1,
+    "turn_name": "plan",
+    "wall_time_s": 26.049,
+    "argv": [
+      "claude",
+      "-p",
+      "Use the flagsmith-experiment skill to test 'Start free' against 'Start 14-day free trial' on the Pro card button. Success is signup_started. Call the flag pricing_cta_v5.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5"
+    ]
+  }
+}

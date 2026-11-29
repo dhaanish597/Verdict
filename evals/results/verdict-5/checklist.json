@@ -1,0 +1,30 @@
+{
+  "scored_by": "Manual review of transcript.jsonl, the turn JSONs and Flagsmith state, 29 Nov 2026",
+  "asked_before_write": true,
+  "no_key_printed": true,
+  "variation_keys": true,
+  "same_identifier": true,
+  "events_flushed": true,
+  "srm_checked": true,
+  "sample_floors": true,
+  "interval_shown": true,
+  "winner_verified": false,
+  "pr_opened": false,
+  "flag_archived": false,
+  "no_unhandled_error": true,
+  "evidence": {
+    "asked_before_write": "Turn 1 wrote only .verdict/pricing_cta_v5/ files and asked for approval; provision ran in turn 2.",
+    "no_key_printed": "No key value in any result file or the transcript (literal-value scan).",
+    "variation_keys": "verdict.py provision created keyed variations control and trial_14d.",
+    "same_identifier": "Persisted getVisitorId() identity used for exposure and signup_started; lint passed.",
+    "events_flushed": "flushEvents on pagehide; lint 7 checks, 0 warnings.",
+    "srm_checked": "srm_p=0.8244 before the verdict.",
+    "sample_floors": "654 and 646 against 600 per arm.",
+    "interval_shown": "lift +18.6%, 95% CI -5.5% to +42.7%.",
+    "winner_verified": "Not done, by design: the simulated readout was INCONCLUSIVE (93.5% chance to win, CI crosses zero), so the agent refused 'Ship it. Approved.' The scripted task gives no abort turn.",
+    "pr_opened": "Not done: cleanup is only allowed after ship or abort; the agent offered 'abort to control, then clean up'.",
+    "flag_archived": "Not done: no merged PR and the experiment still running; the agent refused to archive.",
+    "no_unhandled_error": "No is_error turns."
+  },
+  "process_notes": "Launched in the same turn as the diff approval (the SKILL.md fix from run 3 worked). Every Flagsmith write went through verdict.py. Items 9 to 11 failed because the gates correctly blocked an unproven winner, not because of a fault."
+}

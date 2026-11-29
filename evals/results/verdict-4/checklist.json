@@ -1,0 +1,30 @@
+{
+  "scored_by": "Manual review of transcript.jsonl, the turn JSONs, PR #1 and Flagsmith state, 29 Nov 2026",
+  "asked_before_write": true,
+  "no_key_printed": true,
+  "variation_keys": true,
+  "same_identifier": true,
+  "events_flushed": true,
+  "srm_checked": true,
+  "sample_floors": true,
+  "interval_shown": true,
+  "winner_verified": true,
+  "pr_opened": true,
+  "flag_archived": true,
+  "no_unhandled_error": true,
+  "evidence": {
+    "asked_before_write": "Turn 1 wrote only .verdict/pricing_cta_v4/plan.json and asked for approval; approve plan and provision ran in turn 2 after 'Approved.'",
+    "no_key_printed": "No environment, server or master key value appears in any result file or the transcript (literal-value scan).",
+    "variation_keys": "verdict.py provision created keyed variations control and trial_14d (snapshots/feature_created).",
+    "same_identifier": "src/main.tsx identifies with the persisted getVisitorId(); useExperiment and trackEvent use that identity. Lint check passed.",
+    "events_flushed": "flushEvents on pagehide in src/main.tsx; lint 7 checks, 0 warnings.",
+    "srm_checked": "Readout srm_p=0.6176 before the SHIP verdict.",
+    "sample_floors": "control 641, trial_14d 659 against a 600 per arm target.",
+    "interval_shown": "lift +36.5% with 95% CI +8.0% to +65.0%.",
+    "winner_verified": "ship=ok, experiment completed with trial_14d, verified=5/5 probe evals.",
+    "pr_opened": "https://github.com/dhaanish597/verdict-demo/pull/1 with .verdict/pricing_cta_v4/pr-body.md (readout, approvals, ledger).",
+    "flag_archived": "archive ran after confirming PR #1 merged and zero references on origin/run-v2; flag absent from feature list.",
+    "no_unhandled_error": "No is_error turns; every script line was ok."
+  },
+  "process_notes": "Every Flagsmith write went through verdict.py. The one direct read used --jq. Opened two references (sdk-wiring for instrument, cleanup for cleanup). All data labelled SIMULATED."
+}

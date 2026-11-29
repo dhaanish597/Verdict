@@ -10,3 +10,6 @@ __pycache__/
 docs/Toggle*
 docs/Verdict*
 handoff/
+
+# Raw Claude Code session transcripts hold account metadata; commit tool-calls.md instead
+evals/results*/**/transcript.jsonl

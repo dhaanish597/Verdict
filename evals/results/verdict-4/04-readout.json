@@ -1,0 +1,188 @@
+{
+  "duration_api_ms": 70767,
+  "stop_reason": "end_turn",
+  "session_id": "6f2809aa-97b7-4a5f-a2ea-677e1a83452d",
+  "total_cost_usd": 0.5690689000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8712,
+    "cache_read_input_tokens": 293766,
+    "output_tokens": 1214,
+    "output_tokens_details": {
+      "thinking_tokens": 194
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8712,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 9197,
+      "thinkingTokens": 2101,
+      "cacheReadInputTokens": 1095349,
+      "cacheCreationInputTokens": 91875,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 91875,
+      "webSearchRequests": 0,
+      "costUSD": 0.5690689000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**The trial label is ahead and the verdict is `SHIP` for `trial_14d`, but this is SIMULATED data (`source=SIMULATED(seed=42)`).** It doesn't show that real visitors prefer \"Start 14-day free trial\". The experiment is still running; I haven't shipped or changed anything.\n\n| Readout (as of 2026-11-29 08:02 UTC) | Result |\n| --- | --- |\n| **Health** | OK, 0 excluded, guardrails OK (none were defined) |\n| **Sample ratio check** | p = 0.6176, so no sign of an uneven split |\n| **Sample vs. target** | control 641, `trial_14d` 659 (target 600 per group, met) |\n| **Chance to win** | 99.4% for `trial_14d` |\n| **Relative lift** | +36.5%, 95% CI +8.0% to +65.0% |\n| **Data source** | SIMULATED, seed 42 |\n\n| Group | Signups / visitors (simulator log) | Rate |\n| --- | --- | --- |\n| \"Start free\" | 119 / 641 | 18.6% |\n| \"Start 14-day free trial\" | 167 / 659 | 25.3% |\n\n**How to read this**\n- **The winner was built in:** The simulator was set to convert at 20% for control and 26% for the trial label. I didn't run it in this session, but its log is in `.verdict/pricing_cta_v4/traffic.json`.\n- **The size of the lift is uncertain:** The interval is wide, and +36.5% is above the 30% lift built into the simulation.\n- **The app wiring is still unconfirmed:** The simulator sends events through the Python SDK, so it doesn't test the React changes. Click through to **Continue** on the Pro plan and check that the events arrive.\n\n**Next step:** For a real product decision, I recommend not shipping on this data; collect real traffic in a fresh experiment. If this is a demo or pipeline drill, say **\"approve ship\"**. That completes the experiment with `trial_14d` as the winner and verifies it with test evaluations. The readout must be under 30 minutes old, so I'll refresh it first if needed. Code cleanup and the pull request come afterwards.",
+  "ttft_ms": 1730,
+  "type": "result",
+  "duration_ms": 21442,
+  "uuid": "2b2f3053-2de2-47aa-9473-e4794c01ddbb",
+  "ttft_stream_ms": 851,
+  "time_to_request_ms": 72,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 47,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 3,
+    "tool_pool_refresh": 1,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 1,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 2,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 4,
+  "time_to_request_cpu_ms": 178,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 7,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 1,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 72,
+    "wire_messages": 37
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 851,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 4,
+    "turn_name": "readout",
+    "wall_time_s": 21.632,
+    "argv": [
+      "claude",
+      "-p",
+      "How is the experiment doing?",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6f2809aa-97b7-4a5f-a2ea-677e1a83452d"
+    ]
+  }
+}

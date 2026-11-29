@@ -1,0 +1,55 @@
+{
+  "condition": "verdict",
+  "run": 4,
+  "flag": "pricing_cta_v4",
+  "branch": "run-v2",
+  "timestamp_utc": "2026-11-29T08:03:31.785183+00:00",
+  "wall_time_s": 150.368,
+  "session_id": "6f2809aa-97b7-4a5f-a2ea-677e1a83452d",
+  "isolation": {
+    "skill_symlink": "installed",
+    "allowed_tools": "Bash,Read,Edit,Write",
+    "cli_flags": [
+      "--setting-sources",
+      "project"
+    ],
+    "env_overrides": {
+      "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+    },
+    "confirmed_flags": [
+      "-p",
+      "--output-format",
+      "--resume",
+      "--allowedTools",
+      "--model",
+      "--permission-mode"
+    ],
+    "note": "--setting-sources project confirmed on Claude Code 2.1.332: a probe session saw only project and built-in skills, no user plugins or MCP tools."
+  },
+  "actions": [
+    {
+      "action": "checkout",
+      "branch": "run-v2"
+    },
+    {
+      "action": "run_simulator",
+      "flag": "pricing_cta_v4",
+      "identities": 1300
+    },
+    {
+      "action": "wait",
+      "seconds": 305
+    },
+    {
+      "action": "merge_pr",
+      "branch": "run-v2",
+      "merged_pr": "1"
+    }
+  ],
+  "flagsmith_state": {
+    "flag": "pricing_cta_v4",
+    "captured": true,
+    "archived": true
+  },
+  "transcript": "transcript.jsonl"
+}

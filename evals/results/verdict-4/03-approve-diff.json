@@ -1,0 +1,188 @@
+{
+  "duration_api_ms": 60585,
+  "stop_reason": "end_turn",
+  "session_id": "6f2809aa-97b7-4a5f-a2ea-677e1a83452d",
+  "total_cost_usd": 0.49269230000000014,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 10990,
+    "cache_read_input_tokens": 264153,
+    "output_tokens": 2135,
+    "output_tokens_details": {
+      "thinking_tokens": 303
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10990,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 7983,
+      "thinkingTokens": 1907,
+      "cacheReadInputTokens": 801583,
+      "cacheCreationInputTokens": 83163,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 83163,
+      "webSearchRequests": 0,
+      "costUSD": 0.49269230000000014,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`pricing_cta_v4` is now **running** in Development (experiment 5), split 50/50 between \"Start free\" and \"Start 14-day free trial\".\n\n| Check | Result |\n| --- | --- |\n| Existing tests | 2/2 passed (none added, so the new label and Pro-only event logic are untested) |\n| Type check and build | Passed |\n| Experiment lint | 7 checks, 0 warnings |\n| Launch | `status=running` |\n\nI haven't checked in a browser that exposure and `signup_started` events reach Flagsmith. The code changes and `.verdict/` are still uncommitted on `run-v2`.\n\n**Next: collect traffic, then read results.** The plan needs at least 600 visitors in each group. You have two options:\n\n- **Real traffic:** Run the app, confirm `VITE_FLAGSMITH_EVENTS_URL` is set in `.env.local`, and click through to **Continue** on the Pro plan. This is a good check of the wiring.\n- **Simulated traffic:** If you approve, I'll run this:\n  ```bash\n  python3 simulator/simulate.py --flag pricing_cta_v4 --event signup_started \\\n    --identities 1300 --rates control=0.20,trial_14d=0.26 --seed 42\n  ```\n  It should give about 650 per group and needs `simulator/.env.local` to be set up. **The result would be labelled SIMULATED.** It assumes in advance that the trial label converts better (26% vs 20%), so it tests the pipeline, not what real visitors prefer. Any manual clicks you make while testing will also count in this experiment.\n\nOnce traffic is in, ask me for the readout. Shipping a winner will need your separate approval.",
+  "ttft_ms": 1310,
+  "type": "result",
+  "duration_ms": 20040,
+  "uuid": "d63bba2d-646f-4418-aa07-c52158ac5a7b",
+  "ttft_stream_ms": 724,
+  "time_to_request_ms": 72,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 48,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 3,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 1,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 0,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 2,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 4,
+  "time_to_request_cpu_ms": 185,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 2,
+    "cpu_ms": 6,
+    "major_faults": 0,
+    "changed_files_reread": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 2,
+    "render_ms": 0,
+    "producers": 41,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 1,
+    "render_ms": 1,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 10,
+    "new_schemas": 10
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 59,
+    "wire_messages": 29
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 724,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-24T13:20:05.278Z",
+  "_verdict_meta": {
+    "turn_index": 3,
+    "turn_name": "approve-diff",
+    "wall_time_s": 20.195,
+    "argv": [
+      "claude",
+      "-p",
+      "Approved.",
+      "--output-format",
+      "json",
+      "--allowedTools",
+      "Bash,Read,Edit,Write",
+      "--setting-sources",
+      "project",
+      "--model",
+      "claude-sonnet-5-5",
+      "--resume",
+      "6f2809aa-97b7-4a5f-a2ea-677e1a83452d"
+    ]
+  }
+}
