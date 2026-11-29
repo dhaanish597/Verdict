@@ -20,8 +20,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-      - name: Run checks
-        run: make check
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: Size limits
+        run: python3 tools/check_limits.py
+      # skills-ref needs Python 3.11+, so the skill spec is validated on 3.12 only.
+      - name: Validate skill spec
+        if: matrix.python-version == '3.12'
+        run: skills-ref validate skills/flagsmith-experiment
 
   secrets:
     runs-on: ubuntu-latest
