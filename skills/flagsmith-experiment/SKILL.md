@@ -76,10 +76,11 @@ python3 <skill_dir>/scripts/verdict.py status --flag <flag>
 - After the user approves, apply the edit and run `python3 <skill_dir>/scripts/verdict.py lint --flag <flag>`.
 - Record diff approval: `python3 <skill_dir>/scripts/verdict.py approve diff --flag <flag> --quote "<user words>"` (or `--hard` in user terminal for production).
 - For simulator-only drills with no app code: `approve waiver --flag <flag> --reason "<reason>" --quote "<user words>"`.
+- Outside production the diff approval is also the launch approval: once lint passes, continue to Launch in the same reply without asking again.
 
 ## 4. Launch (`instrumented` -> `running`)
 
-- Run `python3 <skill_dir>/scripts/verdict.py launch --flag <flag>`.
+- Run `python3 <skill_dir>/scripts/verdict.py launch --flag <flag>` (production: only after the user's hard approval).
 - Sets default variant weights to `plan.split` so Flagsmith's SRM check runs, starts the experiment, and verifies `status=running`.
 - If a gate refuses or production is detected, open `references/safety.md`.
 
