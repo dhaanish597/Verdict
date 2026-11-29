@@ -75,13 +75,47 @@ def _run_action(action: dict[str, Any], repo: Path, mapping: dict[str, str]) -> 
             "--seed",
             str(action["seed"]),
         ]
-        subprocess.run(cmd, cwd=repo, check=True)
-        return {"action": kind, "flag": flag, "identities": action["identities"]}
+        proc = subprocess.run(cmd, cwd=repo, check=False, capture_output=True, text=True)
+        result = {"action": kind, "flag": flag, "identities": action["identities"]}
+        if proc.returncode != 0:
+            # Record the failure (for example, the agent never created the flag) and keep going.
+            tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
+            result.update({"failed": True, "error": tail[0][:200]})
+        return result
     if kind == "merge_pr":
         branch = _format_vars(action["branch"], mapping)
-        subprocess.run(["git", "checkout", branch], cwd=repo, check=True)
-        return {"action": kind, "branch": branch, "note": "merge PR before archive"}
+        return _merge_pr(repo, branch)
     raise ValueError(f"Unknown harness action: {kind}")
+
+
+def _merge_pr(repo: Path, branch: str) -> dict[str, Any]:
+    """Merge the open PR whose base is `branch` (the human step), then sync the local branch."""
+    gh = os.environ.get("VERDICT_GH_BIN", "gh")
+    listed = subprocess.run(
+        [gh, "pr", "list", "--base", branch, "--state", "open", "--json", "number",
+         "--jq", ".[0].number"],
+        cwd=repo, capture_output=True, text=True, check=True, timeout=60,
+    )
+    number = listed.stdout.strip()
+    if not number or number == "null":
+        return {"action": "merge_pr", "branch": branch, "merged_pr": None,
+                "note": "no open PR against branch; nothing merged"}
+    subprocess.run([gh, "pr", "merge", number, "--merge"], cwd=repo, check=True, timeout=120)
+    subprocess.run(["git", "checkout", branch], cwd=repo, check=True)
+    subprocess.run(["git", "pull", "--ff-only", "origin", branch], cwd=repo, check=True)
+    return {"action": "merge_pr", "branch": branch, "merged_pr": number}
+
+
+def _copy_transcript(session_id: Optional[str], repo: Path, run_dir: Path) -> Optional[str]:
+    """Copy the Claude Code session transcript so the checklist can be scored from tool calls."""
+    if not session_id:
+        return None
+    projects = Path.home() / ".claude" / "projects"
+    for candidate in projects.glob(f"*/{session_id}.jsonl"):
+        dest = run_dir / "transcript.jsonl"
+        shutil.copyfile(candidate, dest)
+        return dest.name
+    return None
 
 
 def _build_turn_text(turn: dict[str, Any], mapping: dict[str, str]) -> str:
@@ -101,6 +135,7 @@ def _run_claude_turn(
     isolation_flags: list[str],
     model: Optional[str],
     permission_mode: Optional[str],
+    allowed_tools: str = DEFAULT_ALLOWED_TOOLS,
 ) -> tuple[dict[str, Any], float, list[str]]:
     argv = [
         claude_bin,
@@ -109,7 +144,7 @@ def _run_claude_turn(
         "--output-format",
         "json",
         "--allowedTools",
-        DEFAULT_ALLOWED_TOOLS,
+        allowed_tools,
     ]
     argv.extend(isolation_flags)
     if model:
@@ -142,9 +177,9 @@ def _capture_flagsmith_state(flag: str, repo: Path) -> dict[str, Any]:
         )
         if proc.returncode == 0:
             items = json.loads(proc.stdout or "[]")
-            names = [i.get("name") for i in items if isinstance(i, dict)]
+            match = [i for i in items if isinstance(i, dict) and i.get("name") == flag]
             out["captured"] = True
-            out["archived"] = flag not in names
+            out["archived"] = not match or bool(match[0].get("is_archived"))
     except (OSError, ValueError, subprocess.SubprocessError):
         pass
     return out
@@ -160,6 +195,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     p.add_argument("--claude-bin", default=os.environ.get("VERDICT_CLAUDE_BIN", "claude"))
     p.add_argument("--model", default=None)
     p.add_argument("--permission-mode", default=None)
+    p.add_argument("--allowed-tools", default=DEFAULT_ALLOWED_TOOLS,
+                   help="Comma-separated tools; add WebFetch so the baseline prompt can read the docs.")
     p.add_argument("--isolation-flag", action="append", dest="isolation_flags", default=None)
     p.add_argument("--skip-actions", action="store_true", help="Skip simulator/wait/merge actions.")
     return p.parse_args(argv)
@@ -204,6 +241,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             isolation_flags,
             args.model,
             args.permission_mode,
+            args.allowed_tools,
         )
         total_wall += elapsed
         if not session_id and payload.get("session_id"):
@@ -219,6 +257,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         out_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     fs_state = {"flag": flag, "captured": False} if args.skip_actions else _capture_flagsmith_state(flag, repo)
+    transcript = _copy_transcript(session_id, repo, run_dir)
     meta = {
         "condition": args.condition,
         "run": args.run,
@@ -229,14 +268,16 @@ def main(argv: Optional[list[str]] = None) -> int:
         "session_id": session_id,
         "isolation": {
             "skill_symlink": symlink_state,
+            "allowed_tools": args.allowed_tools,
             "cli_flags": isolation_flags,
             "env_overrides": {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
             "confirmed_flags": CONFIRMED_FLAGS,
-            "unconfirmed_flags": isolation_flags,
-            "note": "Confirm isolation flags with `claude --help` before live runs.",
+            "note": "--setting-sources project confirmed on Claude Code 2.1.332: a probe session "
+            "saw only project and built-in skills, no user plugins or MCP tools.",
         },
         "actions": action_log,
         "flagsmith_state": fs_state,
+        "transcript": transcript,
     }
     (run_dir / "run-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(f"eval=ok condition={args.condition} run={args.run} turns={turn_idx} wall_s={meta['wall_time_s']}")

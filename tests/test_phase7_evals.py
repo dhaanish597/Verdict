@@ -157,3 +157,48 @@ def test_report_generates_markdown_from_results_only(tmp_path: Path) -> None:
     assert "| Metric |" in text or "| Condition |" in text
     assert "Correctness checklist" in text
     assert "12." in text
+
+
+def _load_run_eval_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("run_eval", RUN_EVAL)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_merge_pr_action_merges_open_pr_against_branch(tmp_path: Path, monkeypatch) -> None:
+    demo = tmp_path / "verdict-demo"
+    _init_demo_repo(demo)
+    bare = tmp_path / "origin.git"
+    subprocess.run(["git", "init", "--bare", str(bare)], check=True, capture_output=True)
+    subprocess.run(["git", "remote", "add", "origin", str(bare)], cwd=demo, check=True)
+    subprocess.run(["git", "push", "-q", "origin", "run-v1"], cwd=demo, check=True)
+    log = tmp_path / "gh.log"
+    monkeypatch.setenv("VERDICT_GH_BIN", str(ROOT / "tests" / "fake_gh" / "gh"))
+    monkeypatch.setenv("FAKE_GH_LOG", str(log))
+
+    mod = _load_run_eval_module()
+    out = mod._run_action({"action": "merge_pr", "branch": "{branch}"}, demo, {"branch": "run-v1"})
+
+    calls = [json.loads(line)["argv"] for line in log.read_text().splitlines()]
+    assert calls[0][:2] == ["pr", "list"] and "run-v1" in calls[0]
+    assert calls[1][:3] == ["pr", "merge", "17"]
+    assert out["merged_pr"] == "17"
+
+
+def test_flag_counts_as_archived_when_listed_with_is_archived(tmp_path: Path, monkeypatch) -> None:
+    fake = tmp_path / "flagsmith"
+    fake.write_text(
+        "#!/usr/bin/env python3\nimport json\n"
+        "print(json.dumps([{'name': 'f1', 'is_archived': True}, {'name': 'f2', 'is_archived': False}]))\n",
+        encoding="utf-8",
+    )
+    fake.chmod(0o755)
+    monkeypatch.setenv("VERDICT_FLAGSMITH_BIN", str(fake))
+    mod = _load_run_eval_module()
+    assert mod._capture_flagsmith_state("f1", tmp_path)["archived"] is True
+    assert mod._capture_flagsmith_state("f2", tmp_path)["archived"] is False
+    assert mod._capture_flagsmith_state("gone", tmp_path)["archived"] is True
