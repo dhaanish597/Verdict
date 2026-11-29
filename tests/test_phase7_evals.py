@@ -202,3 +202,28 @@ def test_flag_counts_as_archived_when_listed_with_is_archived(tmp_path: Path, mo
     assert mod._capture_flagsmith_state("f1", tmp_path)["archived"] is True
     assert mod._capture_flagsmith_state("f2", tmp_path)["archived"] is False
     assert mod._capture_flagsmith_state("gone", tmp_path)["archived"] is True
+
+
+def test_run_simulator_uses_unique_identities_per_flag(tmp_path: Path) -> None:
+    """Parallel or repeated runs must not share visitor ids, or conversions cross-count."""
+    repo = tmp_path / "demo"
+    (repo / "simulator").mkdir(parents=True)
+    log = tmp_path / "argv.json"
+    (repo / "simulator" / "simulate.py").write_text(
+        "import json, sys\n"
+        f"open({str(log)!r}, 'w').write(json.dumps(sys.argv[1:]))\n",
+        encoding="utf-8",
+    )
+    mod = _load_run_eval_module()
+    action = {
+        "action": "run_simulator",
+        "flag": "{flag}",
+        "event": "signup_started",
+        "identities": 10,
+        "rates": "control=0.2,trial_14d=0.26",
+        "seed": 42,
+    }
+    out = mod._run_action(action, repo, {"flag": "pricing_cta_v3"})
+    argv = json.loads(log.read_text())
+    assert argv[argv.index("--run") + 1] == "pricing_cta_v3"
+    assert "failed" not in out

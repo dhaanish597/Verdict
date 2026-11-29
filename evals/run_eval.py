@@ -74,6 +74,9 @@ def _run_action(action: dict[str, Any], repo: Path, mapping: dict[str, str]) -> 
             action["rates"],
             "--seed",
             str(action["seed"]),
+            # Unique visitor ids per flag: shared ids let one run's conversions count in another's.
+            "--run",
+            flag,
         ]
         proc = subprocess.run(cmd, cwd=repo, check=False, capture_output=True, text=True)
         result = {"action": kind, "flag": flag, "identities": action["identities"]}
