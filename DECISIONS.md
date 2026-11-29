@@ -42,3 +42,9 @@ Seeded from `docs/PLAN.md` section 2. Append new decisions as `D17`, `D18`, etc.
 - Decision: `provision` no longer writes `environment_key` into `.verdict/<flag>/state.json`; downstream commands (`launch`, `readout`, `ship`, `abort`, `archive`) resolve it dynamically via `flagsmith config --json` (`cli.resolve_env_key`), and `redact.py` includes `environment_key` in `SENSITIVE_FIELDS`.
 - Rejected alternatives, and why: Storing the 22-char client-side environment key in `state.json` triggered gitleaks (`generic-api-key`) on `verdict-demo` branch `run-0` commit `1eb8478`. Keeping `state.json` free of keys ensures cleanup PRs pass gitleaks cleanly.
 - Evidence: `gitleaks detect` on `verdict-demo`, `skills/flagsmith-experiment/scripts/verdict_lib/{cli,provision,redact}.py`, `tests/test_phase8_hardening.py`.
+
+## D21: Hand-scored eval checklists; raw transcripts stay local
+- Phase and date: Phase 7, 2026-11-29
+- Decision: Each run's 12-item checklist is scored by hand into `checklist.json` with one line of evidence per item. Commit `tool-calls.md` (derived, truncated, redacted) instead of the raw Claude Code transcript.
+- Rejected alternatives, and why: `report.py`'s keyword heuristics pass almost anything (`"pr" in text` is always true). Raw transcripts contain account metadata, including the user's email, and gitleaks flags internal header values in them.
+- Evidence: `evals/results/*/checklist.json`, `evals/results/*/tool-calls.md`, `evals/results/CAVEATS.md`, `.gitignore`.
