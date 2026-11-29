@@ -1,6 +1,6 @@
 # Verdict Demo Video: Voice Script, Shot List, and FFmpeg Assembly (Target: 2:40)
 
-Status: The final live screen-recorded demo video with human narration has **not** been recorded yet (screen and voice recording are not supported in the build sandbox). `docs/media/verdict-demo.mp4` and `docs/media/verdict-demo.gif` are slide-style visual storyboards only and do not satisfy the live screen-recording requirement.
+Status: Recorded on 29 Nov 2026 as `docs/media/verdict-demo-live.mp4` (2:39). The terminal footage is rendered from the live Claude Code session log (stream-json) of one run in `verdict-demo` on `run-1`; every approval in it was typed by the author and forwarded word for word. Dashboard, app and pull request footage are screenshots taken during that run. The Production approval was typed by the author in their own terminal and recorded with `script -r`. Narration uses the author's own cloned voice (VoiceStudio). The demo run used 3,326,165 tokens (`evals/session_tokens.py`).
 
 ## Recording setup (before take 1)
 

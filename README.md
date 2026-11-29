@@ -5,7 +5,7 @@
 
 From "I want to test this" to a winner live, dead code deleted and the flag archived, with a human approving every risky step.
 
-TODO(10-second GIF cut from the live screen recording in Phase 10; a slide-style storyboard preview is in `docs/media/verdict-demo.gif`)
+![Verdict demo: readout says SHIP on simulated traffic, matching Flagsmith's results page](docs/media/verdict-demo.gif)
 
 ## Judging criteria
 
