@@ -1,7 +1,7 @@
 # Verdict: a Flagsmith Agent Skill for the whole experiment lifecycle
 
 [![CI](https://github.com/dhaanish597/Verdict/actions/workflows/ci.yml/badge.svg)](https://github.com/dhaanish597/Verdict/actions/workflows/ci.yml)
-**Toggle Wars, Track 04: Flagsmith Agent Skills** | **Demo video:** TODO(YouTube unlisted demo video URL recorded in Phase 10)
+**Toggle Wars, Track 04: Flagsmith Agent Skills** | **Demo video (2:39):** [https://youtu.be/4rpv4PbG6B8](https://youtu.be/4rpv4PbG6B8)
 
 From "I want to test this" to a winner live, dead code deleted and the flag archived, with a human approving every risky step.
 
@@ -14,7 +14,7 @@ From "I want to test this" to a winner live, dead code deleted and the flag arch
 | Use of Flagsmith | Every phase is a Flagsmith operation through the CLI | [How Flagsmith is used](#how-flagsmith-is-used), [api-contract.md](docs/api-contract.md) |
 | Impact | Fixes the three ways experiments fail, for free and open-source users too | [The problem](#the-problem) |
 | Creativity | Full lifecycle skill, readout gates, hard production approval, `complete` rollout decision API | [docs/architecture.md](docs/architecture.md) |
-| Demo video | Problem, live run, Flagsmith on screen, under 3 minutes | TODO(YouTube unlisted demo video URL recorded in Phase 10) |
+| Demo video | Problem, live run, Flagsmith on screen, under 3 minutes | [https://youtu.be/4rpv4PbG6B8](https://youtu.be/4rpv4PbG6B8) (also [docs/media/verdict-demo-live.mp4](docs/media/verdict-demo-live.mp4)) |
 | Completes the whole job | Plan to archive, with a cleanup PR and verification | [Merged cleanup PR #1](https://github.com/dhaanish597/verdict-demo/pull/1) from eval run verdict-4 |
 | Token efficiency | Measured against Flagsmith's own setup prompt | [docs/token-report.md](docs/token-report.md): median $0.82 and 2.1M tokens vs $1.76 and 5.0M for the baseline |
 | Creative use of the CLI | `--json --jq` reads, `api --input -`, `eval --identity` as a live assertion, chained with `git grep` | [cli.py](skills/flagsmith-experiment/scripts/verdict_lib/cli.py), [ship.py](skills/flagsmith-experiment/scripts/verdict_lib/ship.py) |

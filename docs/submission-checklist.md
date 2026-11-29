@@ -13,7 +13,7 @@ Tick **[Track 4] Flagsmith Agent Skills**. Recommended: also tick **[Track 2] AI
 
 ### 3. Demo video *
 Form rule: under 3 minutes, on YouTube or Loom, public or unlisted.
-`TODO(Paste the YouTube unlisted or Loom URL of the live recording)`
+https://youtu.be/4rpv4PbG6B8
 
 ### 4. GitHub repository *
 https://github.com/dhaanish597/Verdict (public; companion app: https://github.com/dhaanish597/verdict-demo)
