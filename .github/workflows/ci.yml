@@ -20,7 +20,9 @@ jobs:
       - name: Install dev dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          # The repo is not an installable package; install the dev tools directly.
+          pip install "pytest>=8.0.0" "ruff>=0.8.0"
+          if python -c "import sys; sys.exit(sys.version_info < (3, 11))"; then pip install skills-ref; fi
       - name: Lint
         run: ruff check .
       - name: Tests
